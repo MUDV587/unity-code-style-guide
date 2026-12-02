@@ -12,6 +12,22 @@
 - Added `scripts/sync-upstream.ps1` (ff-only main sync, layered merges into `Unity6000`/`Unity2022`)
 - This fork intentionally diverges from upstream on naming; sync conflicts are expected in the style-rename files
 
+## 2026-11-17 鈥?Fork: Unity 2022.3 LTS line
+
+- `UnityTechStack.md`: intended starter line is now **Unity 2022.3 LTS**. Async baseline: coroutines (no `Awaitable` on 2022.3); Enter Play Mode decision documented for 2022.3 (`SubsystemRegistration` resets 鈥?`[AutoStaticsCleanup]` does not exist before 6.6-era editors)
+- API baseline notes for 2022.3: `FindObjectsOfType` stays the documented call; URP 14 has no Render Graph; UXML custom elements use `UxmlFactory`/`UxmlTraits`; no runtime data binding 鈥?views populate manually; `linearVelocity`/`linearDamping` are Unity 6 renames 鈥?do not use them
+- `UnityStyleGuide.md`: "Async & Awaitable usage" 鈫?"Async & coroutine usage"; member-order bullet (access level, const 鈫?static readonly 鈫?static 鈫?instance with `[SerializeField]` first, constructors after fields); static-events/domain-reload guidance retargeted to 2022.3 (`RuntimeInitializeOnLoadMethod(SubsystemRegistration)`)
+- ScriptTemplates: `Awaitable Operation` rewritten and renamed to **`Coroutine Operation`** (GUID preserved), with its PlayMode test rewritten as `CoroutineOperationTests.cs.txt` and `inventory.json` updated; README/`SetupScriptTemplates.md`/`Tools~/README.md` retargeted 鈥?Static Event template marked Unity 6.5+ only and deferred on 2022.3; NetworkBehaviour row 鈫?NGO 1.x
+- Audit lenses (`UnityScenesAndLifecycleInstructions.md`): async staleness/cancellation/error-ownership guidance retargeted to coroutines/`Handle.Task`; Unity 6-only manual pages are kept but labeled as Unity 6 references
+- ProjectSettings (guide, readme, recheck): retargeted to 2022.3 鈥?defaults guidance no longer asserts Unity 6.6/6.7 behaviour; reload policy documents 2022.3 reality (`[RuntimeInitializeOnLoadMethod(SubsystemRegistration)]`; `[AutoStaticsCleanup]` noted as Unity 6.5+ only); references point at the 2022.3 manual; recheck checklist rewritten for 2022.3 verification
+- BuildSettings (Desktop/Mobile): retargeted to 2022.3 (Intel Macs supported until Unity 6; OpenGL ES 3.0 floor; Android 15+ 16 KB guidance kept store-facing)
+- PackageInstaller: Cinemachine remains a registry package on 2022.3 (core only from Unity 6.6); references 鈫?2022.3 manual
+- Setup* raw URLs now point at the fork's `Unity2022` branch; "Last verified" stamps carry explicit fork annotations 鈥?**no 2022.3 Editor run was executed**, all 2022.3 claims/adaptations are documented as not re-verified unless stated
+- `Tools/validate_all.py`: intended-version assertion now expects Unity 2022.3 on this branch
+- `Validation.md`: fork note added; fork re-verified the Roslyn naming intersections with the updated checker/fixtures (hand-run `dotnet format`, SDK 10.0.302 鈥?Good 0, Bad 6 at lines 1/2/5/6/7/8)
+- `AGENTS.md` and `README.md`: fork branch map (Unity6000 = Unity 6 line / Unity2022 = this line)
+- Evidence archives (`replay_results_*.json`, `discipline_review_*.json`, `project_review_*.json`, `workflow_scenarios.json`), preset/scene/prefab YAML, and GUID-bearing files otherwise untouched
+
 ## 2026-11-23 — Player compile check, Unity analyzers, and a ratchet starter set
 
 - SetupEnforcement.md has a new step 5: a copyable EditMode test that compiles the player scripts for the active build target with `PlayerBuildInterface.CompilePlayerScripts` and fails with the file and line of each error. It catches runtime code that uses `UnityEditor` and compiles only in the Editor, in about 2 seconds.
