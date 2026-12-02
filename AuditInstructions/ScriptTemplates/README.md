@@ -47,6 +47,7 @@ Example prompts:
 |---|---|
 | Editor tooling, IMGUI | Custom Editor, Editor Window, Property Drawer |
 | Editor tooling, UI Toolkit | Custom Editor, Editor Window, Property Drawer |
+| Editor tooling, Unity CLI | CLI Command (needs `com.unity.pipeline`) |
 | Tests | EditMode and PlayMode skeletons, ignored until you add an assertion |
 | Runtime patterns | Static Event (Unity 6.5+ only — not on 2022.3), Object Pool Handler, Coroutine Operation |
 | Networking | NetworkBehaviour (needs Netcode for GameObjects) |
