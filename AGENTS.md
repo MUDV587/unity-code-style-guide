@@ -1,9 +1,24 @@
-# AGENTS.md — Unity starter conventions
+# AGENTS.md — this repository and the full kit
 
-Use this as the target project's canonical instruction file. Adapt the selected stack in
+> **Which AGENTS.md is this?** The full-kit version. It holds the instructions for working on this
+> repository, and it is the file an installer merges into a project that adopts the whole kit: it
+> routes into `AuditInstructions/`. Starting a project and only want the agent instructions? Copy the
+> [AgentsInstructions](AgentsInstructions/README.md) folder and use its shorter
+> [starter AGENTS.md](AgentsInstructions/AGENTS.md) instead. Use one of the two in a project, not both.
+> When merging this file into a project, leave out this note and the maintenance section.
+
+Use this as the target project's canonical instruction file once adapted. Adapt the selected stack in
 [UnityTechStack.md](AgentsInstructions/UnityTechStack/UnityTechStack.md) during setup. This starter repository itself
 contains reusable documentation and assets; it is not a Unity project. To change this repository,
 follow [Maintaining this repository](#maintaining-this-repository); a target project can drop that section.
+
+## This project
+
+Installers replace these placeholders with the target's facts; this starter repository leaves them empty.
+
+- **Stack adaptations:** _To fill in: changes to the stack profile, for example URP only or Editor-only._
+- **Layout:** _To fill in: content root, owned code roots outside `Assets`, the kit snapshot path._
+- **Local rules:** _To fill in: project rules that take precedence over the defaults below._
 
 ## Working rules
 
@@ -22,11 +37,16 @@ follow [Maintaining this repository](#maintaining-this-repository); a target pro
 - Run every [AuditInstructions](AuditInstructions/README.md) document audit-first: report what is in
   place, recommend changes, let the user pick which to carry over, and change nothing before an
   explicit user authorization for the exact change list. Unpicked recommendations stay proposals.
+  Applying the [AgentsInstructions](AgentsInstructions/README.md) documents (style policy, stack
+  profile, rules) to an existing project follows the same audit-first flow.
+- Return any change outside the confirmed list to the user as a new recommendation before making it,
+  however small or obviously helpful (an extra `.gitkeep`, a related setting). Noting it in a report
+  is not confirmation.
+- State each confirmed item's undo in the change list: a commit checkpoint, a backup copy of a
+  settings file, a log of moves, or the trash instead of a permanent delete.
 - Prefer available Unity CLI skills for Editor control, project creation, testing, and builds.
   Discover installed CLI help and the connected Editor's command catalog; target the project
   explicitly. Use the Package Manager Client API for package changes through the Editor.
-- Pair subscriptions, requests, resources, and registrations with cleanup at their owning lifetime.
-  Observe async errors; source configuration assets must not accumulate unintended session state.
 - Keep frequent paths free of avoidable allocations/lookups. Cache with an explicit invalidation
   contract; measure before introducing an optimization framework.
 - Preserve concurrent edits and unsaved scenes. Make the smallest useful change and validate its
@@ -46,8 +66,8 @@ creation of selected missing directories is allowed. Follow the
 [folder-only workflow](AuditInstructions/FolderStructure/SetupFolders.md); preserve existing content
 and metadata, and let Unity generate new folder metadata on import.
 
-For first installation of selected shipped templates/presets with the target Editor closed, copy
-preflighted source asset/metadata pairs intact. Follow the
+For first installation of selected shipped templates/presets with the target Editor closed (or with
+auto-refresh suspended, as the protocol describes), copy preflighted source asset/metadata pairs intact. Follow the
 [resource installation protocol](AuditInstructions/SetupInstructions/InstallResources.md); existing
 imported assets and customized metadata remain subject to the Editor rules above.
 
@@ -57,7 +77,26 @@ correct assets/scenes; direct tool mutations need appropriate Undo support.
 
 Use Editor APIs for ProjectSettings while the Editor is open. Commit `Assets` with metadata,
 `Packages/manifest.json`, `Packages/packages-lock.json`, and project settings; generated `Library`,
-`Temp`, `obj`, `Logs`, and `UserSettings` stay out of source control.
+`Temp`, `obj`, `Logs`, and `UserSettings` stay out of source control. Do not search or read them either:
+Unity regenerates them, and they flood search results.
+
+## Unity bugs the compiler won't catch
+
+These compile, often pass in the Editor, and fail later.
+
+- **Destroyed objects look alive to `?.`, `??` and `is null`.** Compare `UnityEngine.Object` references
+  with `==` or `!=`.
+- **Unsubscribe what you subscribe.** Subscribe in `OnEnable`, unsubscribe in `OnDisable`, and subscribe
+  named methods, not lambdas that cannot be removed.
+- **Reset mutable statics** in a `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]`
+  method, so code works with domain reload on or off.
+- **ScriptableObjects hold config, not runtime state.** Play Mode writes to an asset persist in the Editor.
+- **Editor-only code** goes in an Editor assembly or behind `#if UNITY_EDITOR`, or the player build breaks.
+- **Development code stays out of players.** Cheats, debug consoles and lab scenes go in an assembly
+  with `defineConstraints` such as `UNITY_EDITOR || DEVELOPMENT_BUILD`.
+- **Async work ends with its owner.** Pass `destroyCancellationToken` and never drop an exception.
+- **Whoever acquires it releases it.** Loaded assets, Addressables handles, requests and service
+  registrations are released at their owner's lifetime.
 
 ## On-demand references
 
@@ -68,6 +107,7 @@ Use Editor APIs for ProjectSettings while the Editor is open. Commit `Assets` wi
 | Install selected script templates | [Template workflow](AuditInstructions/ScriptTemplates/SetupScriptTemplates.md) |
 | Capture/implement GitHub issues, review PRs, or complete merge/cleanup | [GitHub workflow](AuditInstructions/Github/GithubInstructions.md) |
 | Set up or repair test assemblies and discoverable tests | [Test setup](AuditInstructions/Testing/TestingInstructions.md) |
+| Enforce assembly boundaries and banned APIs, or add Roslyn analyzers | [Code enforcement](AuditInstructions/CodeEnforcement/SetupEnforcement.md) |
 | Set up GitHub CI or a test gate (no paid licence needed) | [CI workflow](AuditInstructions/ContinuousIntegration/SetupCI.md) |
 | Set up `.gitignore`, `.gitattributes`, LFS, or scene merging | [Version control workflow](AuditInstructions/VersionControl/SetupVersionControl.md) |
 | Install/apply selected presets or register defaults | [Preset workflow](AuditInstructions/Presets/SetupPresets.md) |
@@ -79,7 +119,7 @@ Use Editor APIs for ProjectSettings while the Editor is open. Commit `Assets` wi
 | Review or set core project settings (reload policy, input, serialization) | [Project settings](AuditInstructions/ProjectSettings/ProjectSettings.md) |
 | Configure Windows/macOS player and build settings | [Desktop build setup](AuditInstructions/BuildSettings/DesktopBuilds.md) |
 | Configure Android/iOS player and build settings | [Mobile build setup](AuditInstructions/BuildSettings/MobileBuilds.md) |
-| Owned C# authoring or style review | [Style policy](AgentsInstructions/CodeStyleGuide/UnityStyleGuide.md); root `.editorconfig` |
+| Owned C# authoring or style review | [Unity rules](AgentsInstructions/UnityProjectRules/UnityRules.md) for design, then the [style policy](AgentsInstructions/CodeStyleGuide/UnityStyleGuide.md); root `.editorconfig` |
 | Stack/API compatibility | [Project configuration](AgentsInstructions/UnityTechStack/UnityTechStack.md); installed source/version-matched docs |
 | Audit, guide-conformance, or change/subsystem review | [Project review workflow](AuditInstructions/ProjectAuditGuides/ProjectReview.md) detects, offers, and loads only the lenses the user picks; human overview in its [readme](AuditInstructions/ProjectAuditGuides/README.md) |
 | Review rendering correctness (renderer features, Render Graph, cameras, shaders) | [Rendering lens](AuditInstructions/ProjectAuditGuides/UnityRenderingInstructions.md), selected through the project-review workflow |
@@ -154,7 +194,9 @@ explicit user confirmation.
 3. **Choose.** The user picks any subset of IDs, "all recommended", or none. Carry over only the
    picked items; unpicked items stay proposals in the report.
 4. **Confirm.** Present the exact changes for the picked subset (files, settings, values, commands)
-   and obtain explicit user authorization before making them, including saving the report.
+   and obtain explicit user authorization before making them, including saving the report. Give
+   each change its undo: a commit checkpoint, a backup copy of a settings file, a log of moves, or
+   the trash instead of a permanent delete.
    Confirmation need not contain the literal word "yes": after the concrete scope is presented,
    "implement R1 and R3" can both select and confirm those items. Selection alone ("R1 and R3")
    chooses scope without authorizing implementation. Honor existing authorization for unchanged
@@ -167,8 +209,10 @@ explicit user confirmation.
    Changed scope needs confirmation for the changed items. In a non-interactive session, or when
    authorization is absent, stop after stage 2 and change nothing.
 
-Steps below that apply, install, or build run only after stage 4, and only for confirmed items. A new
-finding during those steps becomes a new recommendation and returns to stage 3.
+Steps below that apply, install, or build run only after stage 4, and only for confirmed items. Any
+change outside the confirmed list, however small or obviously helpful (an extra `.gitkeep`, a
+related setting), is a new recommendation: it returns to stage 3 before it is made. Noting it in a
+report is not confirmation.
 ```
 - **End every step on a `**Done:**` criterion** that an agent can check. Strong criteria are both
   checkable and exhaustive ("every row has a status").

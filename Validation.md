@@ -4,6 +4,160 @@ The intended profile is [Unity 6.7](AgentsInstructions/UnityTechStack/UnityTechS
 that choice from the exact prerelease Editor tested. It is not a guarantee for every 6000.7 patch,
 package upgrade, target platform, or copied project. Date: 2026-10-12.
 
+## Player compile check, analyzers and ratchet starter set — 2026-11-23
+
+All runs on Unity 6000.7.0b9, Test Framework 1.5.1, macOS, in a throwaway project with Core, Gameplay, Presentation, Adapters and a fake vendor assembly.
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| Player compile test, clean | Passed | 1.9 s for the StandaloneOSX target |
+| Player compile test, seeded | Passed | A runtime Gameplay file using `UnityEditor.EditorApplication` without `#if`: the Editor compile and the other tests pass, and this test fails with `EditorLeak.cs(1,100): error CS0234` |
+| Analyzer placement scope | Passed | DLL in the Core asmdef folder: the compiler response files pass it to Core, Gameplay and Presentation, and not to Adapters, Vendor or the test assembly |
+| Analyzer severity | Passed | No diagnostics at default severity. With `Assets/Default.ruleset`, compilation fails with UNT0007, UNT0008 and UNT0029 in Gameplay and UNT0008 in Presentation; identical code in the vendor assembly compiles. A ruleset next to the Gameplay asmdef applied to Gameplay only |
+| `.editorconfig` severity | Failed | `dotnet_diagnostic.UNT0008.severity = error` at the project root changed nothing; no `-analyzerconfig` in the response file. The doc now says to use a ruleset |
+| Ratchet starter rules | Passed | Flagged `GameObject.FindWithTag`, `Input.GetKeyDown` and `SendMessage("…")` in runtime code. Not flagged: `Camera.main`, `SendMessage(nameof(…))`, a static `Network.SendMessage("…")` after one pattern fix, and `GameObject.Find` under `Tests/` |
+| All three tests verbatim from the doc, with the analyzer active | Passed | Boundary, both ratchet tests and player compile pass; engine-free Skipped |
+| Several build targets, Windows host, warnings-as-errors via response files | Not verified | Only the active macOS target was compiled |
+
+## Silent-bug rules in the starter AGENTS.md — 2026-11-23
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| No rule lost from UnityRules.md | Passed | Script diff against the previous version: 40 rules kept, 12 moved, each present in the starter `AGENTS.md`; `[opinion]` markers 16 → 16 |
+| GitHub URLs in `AgentsInstructions` | Passed | 44 URLs mapped to local files; every file and anchor exists (repository anchor rules). No relative link leaves the folder. `validate_all.py` does not check `http` links |
+| `validate_all.py`, `check_installation.py` | Passed | 87 Markdown files, 609 local links and anchors; the installed root `AGENTS.md` carries the new section |
+| Claude Code and Copilot path-scoped formats | Passed | Checked against code.claude.com memory docs and GitHub's custom-instructions page, 2026-11-23 |
+| Permission rules and subagent frontmatter | Passed | `Read(...)` deny syntax and path anchoring, the Bash allow form, and `tools` field limits checked against code.claude.com permissions and sub-agents docs, 2026-11-23. The examples were not run in a live session |
+| Cursor rule format, `@path` imports inside rule files | Not verified | Cursor's rules page did not load; imports are documented for `CLAUDE.md` only |
+| Effect on agent behavior | Not verified | No before/after task measurement |
+
+## Code enforcement tests, generalized — 2026-11-23
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| Handoff on a real project, read-only | Passed with findings | A fresh agent given only `SetupEnforcement.md` audited a layered Unity 6 project and produced rules and a baseline; it surfaced the six flaws fixed in this round. No project file was changed |
+| Both C# tests, copied verbatim from the doc | Passed | Unity 6000.7.0b9, Test Framework 1.5.1, `unity test --mode EditMode`. Clean run: boundary and both ratchet tests pass, engine-free test reports Skipped with an empty list; a lambda subscription in `Tests/` is not flagged |
+| Seeded failures | Passed | All 4 fail with the expected message: Gameplay → Presentation plus a `Forbidden` pattern matching nothing (reported together), Core with engine references, a new runtime lambda plus a folder rule hit in `Buildings/` (the same text outside the folder is not flagged), a stale baseline entry; a baselined violation stays suppressed |
+| Missing root | Passed | Both ratchet tests fail with "Root 'Assets/Missing' not found; set s_firstPartyRoots" |
+| `AssembliesType.Editor` lists test assemblies | Passed | Probe test listed `Game.Tests.EditMode` alongside the player assemblies |
+| `validate_all.py`, `check_installation.py`, `check_naming.py` | Passed | 87 Markdown files, 647 local links and anchors; naming Good 0, Bad 6 |
+| Analyzer step, Windows | Not verified | Unchanged from 2026-11-20 |
+
+## Code enforcement tests — 2026-11-20
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| Both C# tests, copied verbatim from SetupEnforcement.md | Passed | Throwaway project on Unity 6000.7.0b9 via `unity test --mode EditMode` (Unity CLI 1.0.1), assemblies named as in the doc. Clean run: 4 of 4 pass |
+| Seeded failures | Passed | Gameplay → Presentation reference, `noEngineReferences` off on Core, one new lambda subscription, one stale baseline entry: 4 of 4 fail with the expected message; a baselined violation stays suppressed |
+| "Rule matches no assembly" guard | Not verified | Not exercised in the seeded run; the `Forbidden` side was exercised on 2026-11-23 |
+| Analyzer step | Not verified | Documented from Unity's analyzer pages; no analyzer DLL installed. Verified on 2026-11-23, except warnings-as-errors through response files |
+| Project Auditor built-in version | Not verified | Built in and Window > Analysis confirmed; the first Editor version that includes it is not |
+| Crash reporting, Addressables content state | Documentation only | Checked against Unity's Diagnostics and Addressables pages on 2026-11-20; no build or crash was run |
+| Windows | Not verified | macOS only |
+
+## Starter AGENTS.md and agent tooling — 2026-11-19
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| `validate_all.py` | Passed | 85 Markdown files, 633 local links and anchors, 7 folder validators; installation staging passes with the new files |
+| `check_naming.py` | Passed | Good 0, Bad 6; .NET SDK 10.0.302 |
+| Starter length | Passed | 67 lines against a 100-line target |
+| Hook, subagent and scoped-rule snippets | Not verified | Written to the documented Claude Code contract (exit code 2 blocks; `paths:` frontmatter). Not run in a live session |
+| Unity CLI test command syntax | Not verified | The Tooling doc tells readers to discover it with `unity commands --grep test` |
+| Effect on agent behavior | Not verified | No before/after measurement; published research reports context files can lower task success when they add discoverable content |
+
+## Baseline reconstruction for adapted copies — 2026-11-18
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| Procedure on a real adapted copy, read-only | Passed | 17 review documents copied into a project's own docs folder with no source revision. Over the 32 first-parent upstream commits, the best mean similarity was 0.99 (17 of 17 matched) at the 2026-10-12 commits, the date the project's history shows the copy arriving; per file 0.96 to 1.00, so none is a fork. Against current upstream the mean is 0.44. About 3 s |
+| `README.md` name collision | Observed | The same name exists in several upstream folders; comparing every candidate is required, as the step now says |
+| Overlay conversion, installation record write | Not verified | Documentation only; no project was changed |
+| Thresholds 0.95 / 0.60 | Not verified | Starting values; only the near-pristine band was exercised |
+
+## Naming check `--target` — 2026-11-18
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| Fixture self-test | Passed | Good 0, Bad 6 IDE1006 diagnostics, each mapped to its rule; .NET SDK 10.0.302 |
+| Mature Unity 6.7 project, kit `.editorconfig`, read-only | Passed | 756 owned files (412 runtime, 209 Editor, 135 tests) in about 5 s. Runtime 0. Editor: 113 constants without `k_`, 63 statics without `s_`; tests: 27 and 12. A manual line-based count had about 105 and 56 in the Editor folder; Roslyn counts each declarator of a multi-declaration line |
+| Unity CLI analyzer route | Not available | `unity command` and `unity recompile` report compile errors only; no command runs IDE analyzers (Unity CLI 1.0.1, `com.unity.pipeline` 1.0.0-pre.1) |
+| Windows | Not verified | Run on macOS only |
+
+## Lens detection script — 2026-11-18
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| Detector self-test | Passed | 7 tests on a synthetic project (vendor exclusion, pointer picking, Editor-only probe, package-only input, no-asmdef policy); run by the folder validator |
+| Mature Unity 6.7 project, read-only | Passed | All 22 rows matched the labels of an earlier manual review: 15 Recommended, Physics and Assemblies Optional, uGUI, Physics2D, Localization, Networking and Entities Not detected; about 7 s with `projects info` and `projects verify` |
+| Editor rung (`find_assets`) | Partial | Command shape and fully qualified type names checked on a connected Editor for another project; not run against a project open in the Editor |
+| Windows paths, embedded packages | Not verified | Run on macOS only; embedded-package scanning covered by code path, not by a real project |
+
+## Project review pressure test — 2026-11-18
+
+A full review of a large, mature Unity 6000.7.0b9 tycoon/strategy game (URP, Input System, UI Toolkit through PanelRenderer, no asmdefs, domain reload off), using upstream lenses at `9b2ed98`. The review was static, with a headless Unit baseline. Unity CLI 1.0.1.
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| `unity projects verify` as integrity pass | Passed | Found 10 orphan folder metas in about 1 s, where a hand-built grep pipeline double-counted them as 20. After removal it surfaced one more cascaded parent orphan; `--strict` was then clean |
+| Assemblies detection wording | Fixed | A fresh agent labelled Assemblies "Recommended because none exist" under a documented no-asmdef policy |
+| Unreferenced-asset rule | Fixed | An animator controller pair had zero GUID references but was loaded by path in an authoring tool; the proposed deletion was withdrawn |
+| Editor-backed rungs (`unity command`, `projects audit`) | Not verified | No Editor was connected during the review |
+| Repository validator | Passed | `python3 AuditInstructions/Tools/validate_all.py` |
+| Fresh-agent decision replay | Not verified | Not rerun for these changes |
+
+## Setup learnings P1–P13 — 2026-11-17
+
+Documentation, template, and tool changes drawn from one real setup (Unity 6000.7.0b6, Editor-tooling
+repository, URP only, Editor open and driven through `unity command eval`) at kit revision d803c89.
+The Unity behaviours described (stale `GraphicsSettings` entry, VFX Graph dropping out with HDRP, the
+guarded Editor-open import) were observed in that setup. On 2026-11-18 the template, map shape,
+import route, and `--target` were re-checked in a second project on 6000.7.0b9, as the rows below say.
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| Full repository validator | Passed | `python3 -B AuditInstructions/Tools/validate_all.py --require-dotnet`: 84 Markdown files, 570 local links/anchors, 76 unique GUIDs, 7 folder validators, 14 workflow tests |
+| Snapshot `Lint.csproj` stays tracked; `*.glb` routes to LFS | Passed | Version control validator, with Git: 40 ignored, 19 tracked, 8 LFS paths |
+| `Lint.csproj` edit point | Passed | CI validator with `dotnet format`: an embedded package is not linted by default and fails the naming gate once its `Compile` line is added |
+| Snapshot exclusion and `--target` | Passed | Installation check: replay archives excluded, links to them accepted only because they exist upstream; `--target` self-check on the staged project; `--target` on a non-project reports 3 failures |
+| AgentsInstructions audit-first preface | Passed | New `validate_all.py` check on 3 documents |
+| CLI Command template | Passed | Tokens, GUID, inventory, and table verified. Instantiated in a Unity 6000.7.0b9 project with `com.unity.pipeline` 0.6.0-exp.1: compiled, registered, `--target hero --dry_run true` returned `{target, dryRun: true}`, and a missing `--target` was refused with `Required = true` (without it the listing reports the argument optional). Template removed afterwards |
+| `GraphicsSettings.m_RenderPipelineGlobalSettingsMap` cleanup | Partial | Read-only on 6000.7.0b9: the property exists and `SerializedObject` exposes it as an array of `first` (type name) / `second` (asset) pairs. The delete step was not run; that project has no stale entry |
+| Guarded Editor-open import (P5) | Passed | On 6000.7.0b9: a probe pair copied `.meta` first while auto-refresh was suspended imported at the intended path with its GUID and bytes intact; the GUID stayed unresolved until `AllowAutoRefresh` + `Refresh` (no control run without suspension). After deleting it, `GUIDToAssetPath` still returned the old path while `AssetPathExists` was false, so preflight and read-back now check both. Probe removed |
+| `--target` on a real project | Partial | Run against a real Unity project without the kit: root AGENTS.md and CLAUDE.md links resolved, `.editorconfig` found, the missing snapshot reported. Not yet run on a project with the kit installed |
+| Review contract wording (P13) | Pass | Applied to the canonical contract and all 19 copies, including both folder guides; `validate_all.py --require-dotnet` passes |
+| Fresh-agent decision replay | Not verified | Not rerun for these changes |
+
+## Folder guides: rules from a mature project — 2026-11-17
+
+Documentation change drawn from a read-only look at one mature project (Unity-Railroad-Tycoon-Game).
+Unity claims were checked against the Unity 6.6 Manual through a fetch agent.
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| Full repository validator | Passed | `validate_all.py`: 84 Markdown files, 567 local links/anchors, 75 unique GUIDs, 7 folder validators; version control 40 ignored / 18 tracked paths including `_Recovery` both ways; run without `--require-dotnet` |
+| Hidden-asset import rules, TextAsset import of `.md`/`.txt` | Confirmed | Manual: special folders and Text Asset pages |
+| `Resources` contents ship in the player | Not re-checked | Long-standing Manual statement; not fetched for this change |
+| EditMode tests without an asmdef | Contradicts the Manual; observed working | The Manual requires a test assembly; the mature project runs 1,205 passing EditMode tests from `Assets/Editor/Tests` with no asmdef (Test Framework 1.9). Guides present it as observed behaviour |
+| PlayMode tests need a test asmdef | Confirmed | Manual: Edit Mode vs Play Mode tests |
+| `Assets/_Recovery` from crash recovery | Not documented; observed | Untracked folder of recovered `.unity` scenes in the mature project |
+| Underscore sorts owned roots first | Not verified | Stated as a convention, not a Unity rule |
+| Fresh-agent decision replay | Not verified | Not rerun for these changes |
+
+## Folder guides: folders first and scaffold mode — 2026-11-17
+
+Documentation-only change to the folder guides, their readme, and the setup coordinator, drawn from
+one real project setup (Unity 6000.7.0b6, Editor open, Unity CLI 1.0.1 connected). The behaviors the
+guides now describe (CLI-driven `CreateFolder`/`MoveAsset`, the render pipeline relocation, the
+verification set, and the first-commit size) were observed in that setup, not re-run for this change.
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| Full repository validator | Passed | `python3 -B -u AuditInstructions/Tools/validate_all.py`: 84 Markdown files, 563 local links/anchors, 75 unique GUIDs, 7 folder validators, 14 workflow tests; run without `--require-dotnet` |
+| Review contract copies | Passed | Contract checks in the same run; the contract text was not edited |
+| Fresh-agent decision replay | Not verified | The archived folder cases predate scaffold mode and vendor relocation; they were not rerun |
+| Clean-clone `.gitkeep` behavior | Not verified | Rationale (orphaned `.meta` deleted on import) not reproduced on a fresh clone for this change |
+
 ## Fresh-agent discipline pressure tests — 2026-10-26
 
 Five fresh agents (`fork_turns=none`, inherited model/reasoning with no overrides) tested frozen copies

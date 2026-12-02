@@ -12,6 +12,139 @@
 - Added `scripts/sync-upstream.ps1` (ff-only main sync, layered merges into `Unity6000`/`Unity2022`)
 - This fork intentionally diverges from upstream on naming; sync conflicts are expected in the style-rename files
 
+## 2026-11-23 — Player compile check, Unity analyzers, and a ratchet starter set
+
+- SetupEnforcement.md has a new step 5: a copyable EditMode test that compiles the player scripts for the active build target with `PlayerBuildInterface.CompilePlayerScripts` and fails with the file and line of each error. It catches runtime code that uses `UnityEditor` and compiles only in the Editor, in about 2 seconds.
+- The analyzer step, now step 6, is rewritten from a run in Unity:
+  - Get the DLL from the NuGet package.
+  - Put it in the Core assembly's folder, so it covers Core and every assembly that references it while vendor code stays out.
+  - Mark it through the Plugin Inspector and the `RoslynAnalyzer` label.
+  - Raise UNT0007, UNT0008 and UNT0029 (`??`, `?.` and `is null` on Unity objects) to errors in `Assets/Default.ruleset`. They default below warning, so nothing shows without a ruleset.
+  - `.editorconfig` severity had no effect, because Unity did not pass the file to the compiler. The previous text recommended it.
+- The banned-API ratchet gains three runtime-only starter rules: `gameobject-find`, `legacy-input`, and `string-message` (string-based `SendMessage`, skipping static calls on a type name). `Camera.main` is deliberately excluded, because Unity has cached it since 2020.2.
+- The Tooling doc's "Keep it honest" list adds a lightweight check on new rules: record the prompt that failed, re-run it once after the change, and reword, enforce or delete rules that do not help.
+- The starter `AGENTS.md` "Player compile check" row names the new test, and a short "How to work with me" section gives example communication preferences to adapt or delete. UnityRules.md links the null-check and Editor-only rules to their checks.
+
+## 2026-11-23 — Silent-bug rules in both AGENTS.md files, review and context tooling
+
+- Both `AGENTS.md` files gain the same section. The root file's section replaces its general cleanup and async bullet, and its On-demand table now routes C# authoring to UnityRules.md as well as the style policy. It also says not to search generated folders.
+- The starter `AGENTS.md` gains "Unity bugs the compiler won't catch": destroyed-object null checks, subscription cleanup, static resets, ScriptableObject runtime state, Editor-only code, development code out of players, async lifetime, and asset handle release. These compile, often pass in the Editor, and fail later, so they are always loaded rather than one link away. It also gains four feedback rows in "This project decides" (compile check, player compile check, console, visual check), a rule to wait for compilation before testing, and a rule to skip `Library/`, `Temp/`, `Logs/`, `obj/` and `UserSettings/`. It is now 93 lines.
+- UnityRules.md has one owner per rule: the 12 rules now in the starter `AGENTS.md` are replaced by an index of their detail links. Ten general clean-code rules move to a closing "If your model needs it" section, kept as a learning reference. All 16 `[opinion]` markers stay. The opening describes the kit's stance rather than "my" philosophy.
+- Every `AgentsInstructions` document works when only that folder is copied. In UnityRules.md, links to the root `AGENTS.md` point at the starter. All 44 links that left the folder (UnityRules.md, the style guide, the tech stack, the EditorConfig and folder readmes) are now GitHub URLs, matching how the `AuditInstructions` documents are handed to an agent.
+- The Tooling doc gains three copy-paste examples:
+  - A path-scoped rule that points the agent at UnityRules.md whenever it reads or edits C#, for Claude Code and GitHub Copilot.
+  - A review subagent that applies the rules after a change and groups findings as silent bugs, design rules, then labelled preferences.
+  - `Read` deny rules that keep `Library/`, `Temp/`, `Logs/`, `obj/` and `UserSettings/` out of file tools, with their documented limits.
+
+## 2026-11-23 — Code enforcement tests that work on any project
+
+A read-only run of `SetupEnforcement.md` against a real layered project showed the copyable tests assumed the example's names. Fixes:
+
+- The ratchet resolves `s_firstPartyRoots` from the project root and fails with "set s_firstPartyRoots" when a root does not exist, instead of throwing. Baseline paths stay project-relative.
+- Each ratchet rule has an `AppliesTo` path filter. Runtime-only rules (the lambda subscription example) skip `Tests/` and `Editor/` code, and a folder filter enforces a rule inside one assembly, such as "Buildings never references Npcs".
+- The boundary test also fails when a `Forbidden` pattern matches no assembly, and reports all rule problems together. The engine-free list starts empty and the test reports Ignored until one is declared, because many real Core assemblies hold engine infrastructure.
+- The audit looks for vendor code beyond folder names (no asmdef, so it lands in `Assembly-CSharp`; misspelled folders; vendor tools with their own asmdefs) and lists build scenes that use development code, with a migration note before gating it. Project-stated rules take precedence over the examples. The doc names `AssembliesType.Editor` for Editor-assembly rules, and "Last verified" names the Unity and Test Framework versions.
+
+## 2026-11-20 — Code enforcement, assembly layering, and release corrections from real projects
+
+- New `AuditInstructions/CodeEnforcement/`: `SetupEnforcement.md` (audit-first) declares assembly layers (engine-free core, contracts, features, presentation, composition, plus adapters for vendor code and a development-only assembly) and adds two copyable EditMode tests. The assembly boundary test reads Unity's compiled assembly graph against declared rules and fails when a rule matches no assembly. The banned-API ratchet keeps a baseline of today's violations: new ones fail, and so do entries whose violation is fixed, so the baseline only shrinks. An optional step adds Roslyn analyzers through the `RoslynAnalyzer` label with per-assembly severity. Routed from the root AGENTS.md, the topic index and the root README.
+- UnityRules.md: the Bootstrap Scene rule now accepts a service locator inside the composition root when registrations are scene-scoped and reset; Kill Singletons accepts a static event bus that resets; Assembly Definitions adds engine-free core and vendor-via-adapter; new unmarked rules Development Code Stays Out of Players and Logging; Zero Warnings links to analyzer severity.
+- Audits rank architecture findings by harm: the scenes and design-patterns lenses recommend a bootstrap scene when a project has no composition root, and keep a working locator, static bus or single-scene loading while checking its safety. The assembly lens gains Development-only code and Vendor reach rows and a `noEngineReferences` note.
+- Release readiness gains Crash reporting (Unity 6.2+ built-in Diagnostics), Addressables content state, and Development-only code absent rows. Project Auditor guidance now says it is built in to current Unity 6 Editors; project settings gain a stack-trace logging option.
+- Basis: patterns found in the author's Unity projects (standards and boundary tests, layered assemblies, colocated test asmrefs; lab code and direct vendor references as anti-patterns) and official Unity pages checked on 2026-11-20.
+
+## 2026-11-19 — Starter AGENTS.md, agent tooling, and rules from real projects
+
+- `AgentsInstructions/AGENTS.md` was an empty file. It is now a 67-line standalone starter: a "This project decides" table (version, pipeline, input, UI, async, domain reload, protected folders, test command), Unity safety, verification, working rules, a routing table and a precedence order. It links only inside `AgentsInstructions/`, so it works without the audit kit; the root `AGENTS.md` stays the full-kit version. The folder README now lists what is in the folder and how to adopt the starter, including a `CLAUDE.md` that imports it.
+- UnityRules.md gains four one-line rules, each linking to detail: Reload-Safe Static State, Vendor and Protected Code, Fix at the Owning Source, Verification Honesty. They are unmarked because they prevent known bugs rather than express taste.
+- UnityTechStack.md says the baseline column is a starting point and the project's recorded choice overrides generic UI Toolkit, Awaitable and reload examples. The reload row is an explicit per-project choice.
+- New `AgentsInstructions/Tooling/README.md`: a `PreToolUse` hook that blocks hand edits to Unity YAML and `.meta` files, a test-runner subagent with an authorization table and a literal `Deferred:` reply, and nested or path-scoped instructions. All are copy-paste examples; nothing is installed.
+- Two `AGENTS.md` files, on purpose. The root file is retitled "this repository and the full kit" and opens with a note saying it is the full-kit version (instructions for this repo, and the file the install workflow merges), that a project uses one of the two, and that the note and the maintenance section are left out when merging. The root README gains a "Which AGENTS.md to use" comparison, a new install row and a new "Where to start" row; the AgentsInstructions README explains the same split. The root file's rules are unchanged: the validators, installer and five docs depend on its anchors and contract section.
+- Basis: 2026 guidance from Anthropic, agents.md, Codex, Copilot and Cursor (short files, no discoverable content, hooks for rules without exceptions, progressive disclosure) and a read of the instruction files across the author's own Unity projects.
+
+## 2026-11-18 — Updating an adapted copy with no installation record
+
+- UpdateKit.md has a new read-only step 2 for kit material copied without a recorded source revision: match files by name across upstream history, bound the search by the date the copy arrived, score each upstream commit by line similarity, and take the best as a reconstructed baseline. Each file is classified near-pristine, adapted, or local fork (thresholds 0.95 and 0.60, reported with the scores).
+- Forks get proposals only. The workflow recommends an overlay (a pinned unmodified snapshot plus a short local overrides file referenced from `AGENTS.md`) and writing `UnityStarterKit-installation.json` with `baseline_method` and `local_forks`. The apply table has a matching overlay row; later steps are renumbered.
+- The KitMaintenance README explains why a copy can look rewritten against today's upstream while being an old untouched snapshot.
+
+## 2026-11-18 — Naming check for a real project
+
+- `check_naming.py --target <project> [--editorconfig <file>]` counts IDE1006 naming violations in a Unity project's owned C# per rule, split into runtime, Editor, and test code, with the folders where most of them are. It reads the project only: the Unity CLI exposes compile errors but not IDE analyzers, so the script copies the owned files under the chosen `.editorconfig` into a temporary SDK project and runs `dotnet format style --verify-no-changes`. Vendor folders are excluded by a configurable list.
+- Without arguments the script still runs its fixture self-test, now also checking that each diagnostic maps to the right rule. The style guide, CodeStyleGuide README, and EditorConfig README describe the new mode.
+
+## 2026-11-18 — Style guide usable as a review check
+
+- UnityStyleGuide.md opens with a Checkable rules table: 34 rows (14 naming, 6 formatting, 14 class organization), each restating an existing rule with a grep, candidate-grep, or read check and a scope note. A tested PCRE pattern block sits under the table. The table says the project's own standard sets severity, that a kit-only rule is a conflict rather than drift, and that runtime and Editor/tooling code are counted separately.
+- The `Camera.main` rule in Update() is now measured guidance: Unity serves it from an internal cache at about `GetComponent` cost, so caching it is optional. `GetComponent` and `Find*` stay forbidden per frame.
+- The style guide and CodeStyleGuide README state that `check_naming.py` validates the kit's own rules against its fixtures and does not yet scan a target project; a `--target` mode is a planned follow-up.
+
+## 2026-11-18 — World and tooling lens wording from a real project
+
+- Terrain: new Authored-asset isolation row (runtime edits on a private `TerrainData` copy, restore rebinds renderer and collider and destroys the copy); tile and stream rows are marked Not applicable for single-terrain scenes.
+- Navigation: new Custom graph search row (failure result handled, bounded cost, invalidation on graph edits); Route lifetime now covers a runtime bake source (terrain, colliders) changing without a surface rebuild.
+- Testing: new Test inclusion without asmdefs row (Editor-folder placement, no NUnit in runtime code, probes guarded by a define absent from Release variants); policy-excluded categories are recorded as "Not run (policy)"; a bounded settle followed by a state assertion is valid; `[Explicit]` probes with throwing helpers are not assertion-free; `InternalsVisibleTo("Assembly-CSharp-Editor")` noted as the alternative to heavy private reflection.
+- Assemblies: the test-inclusion row covers asmdef projects and points no-asmdef projects to Testing; the define caveat adds `UNITY_INCLUDE_INSTRUMENTATION` for probe code.
+- Editor tooling (Tool authoring): a tool that refuses dirty scenes and Play Mode and saves before returning may rely on version control instead of Undo.
+- Assets and memory: new Unused content row requiring both a GUID search and a path-string search before calling an asset unreferenced.
+
+## 2026-11-18 — Deterministic lens detection
+
+- New `AuditInstructions/ProjectAuditGuides/Tools~/detect_lenses.py` drafts the project-review lens menu read-only: raw and first-party counts, a Recommended/Optional/Not detected label with its reason, evidence per signal, and representative paths, as Markdown and JSON. Evidence comes from the Unity CLI first (`unity projects info`, `unity projects verify`, and `unity command find_assets` when the project's Editor is connected), then file listing, YAML class IDs, and C# text search for the signals no command exposes.
+- Vendor, sample, and generated folders are excluded by a configurable list. A missing asmdef is never a signal; a documented predefined-assemblies policy makes Assemblies Optional, and `--optional LENS=REASON` records other documented decisions. Physics treats pointer-picking raycasts and undriven bodies as weak.
+- `ProjectReview.md` step 1 says to run the script when it is available. The folder validator runs its self-test on a synthetic project.
+
+## 2026-11-18 — UI, input, audio and camera lens wording from a real project
+
+- UI Toolkit: a PanelRenderer reload row (callback registered and unregistered with its owner, cached elements and views rebuilt when the reload version or root changes); the controller/`ClickEvent` case now applies only where controller or keyboard navigation is a supported input.
+- Input System: a pick-based arbitration row (`ScreenToPanel` conversion, pointer capture, text-field focus, hidden elements not pickable) and a declared-but-unused actions/maps row; rebinding rows open with "Where rebinding is a feature"; mixed asset and code-built bindings are a proposal.
+- Audio: the pause/completion row covers `isPlaying`-based idle/completion checks under `AudioListener.pause`, to verify on the installed Editor.
+- Cameras: an inert `CinemachineBrain` with no Cinemachine cameras beside a custom rig is an incidental unused component, not a camera-selection finding; the stale Cinemachine 3.1.7 reference now points at the installed package (6.7.0 on Unity 6.7).
+
+## 2026-11-18 — Runtime lens wording from a real project
+
+- Performance: rows separate the static trigger a code-only run can judge from the measured one; measured rows without a documented budget follow the evidence standard. New rows for per-entity callbacks at scale and time-sliced loops; rendering is Not applicable when visual work is out of scope; `[Conditional]` call sites drop argument evaluation.
+- Scenes and lifecycle: enable lifetime pairs each subscription with the owner's teardown path (cleanup lists included); session reset gains a static comparison against the reset body. New rows for re-registration load order, scene handoff tickets, and `Task.Run` workers. Destroyed-object findings need engine-side access through the detached reference.
+- Design: dependency direction reads namespaces, then serialized GUIDs, then asmdefs; README links are not dependencies. Valid state defers to a binding encapsulation rule; useful abstractions adds the minimum-consumer converse; command checks exercise rollback.
+- Persistence: refuse-other-versions policies check equality, an intact file, and accurate newer/older labels. `File.Replace` and header-last commits count as safe writes; loud asset-name keys are proposals. New row for saves shared across branches, worktrees, and builds.
+
+## 2026-11-18 — Project review: Unity CLI first, and real-project adoption
+
+- ProjectReview.md has a new **Evidence sources: Unity CLI first** ladder. It runs discovery (`unity commands`, `unity command`), then offline checks (`unity projects verify/info/size`, `unity docs`), then Editor-backed checks (`unity command`, `unity projects audit`), then tests and builds, with greps last. A Not verified result names the missing rung. The integrity pass now uses `unity projects verify --check …`, with the greps kept as the fallback.
+- The router now reads the project's existing review or decision log, so findings it already tracks are labelled Already tracked and options the owner rejected are not proposed again. It also reports drift in vendored lens copies, and reads a target revision with `git show`/`git grep <rev>` when parallel sessions hold uncommitted edits.
+- Base checks: the project's own standard sets severity, and a kit-only rule counts as a conflict, not drift. Naming counts are reported separately for runtime and tooling code.
+- Assemblies detection: having no asmdefs is not a signal; under a no-asmdef policy the test-inclusion row runs in Testing.
+- Outside coverage gains a **Simulation and tick-based gameplay** row.
+- Evidence standard: with no documented budget, measured rows are reported Not verified (no budget). An "unreferenced" claim needs both a GUID search and a path-string search.
+- Integrity pass: a tracked folder `.meta` for an empty folder is an orphan in every clone; rerun verify after removing orphans, because a parent folder's `.meta` can become orphaned next.
+
+## 2026-11-18 — Repository hygiene
+
+- Removed the committed .NET build output under `AuditInstructions/ContinuousIntegration/Scripts/obj/` and ignored `bin/` and `obj/`, so local lint builds no longer show as modified files.
+- README: fixed typos and an unclosed link in the introduction.
+
+## 2026-11-17 — Learnings from a real Editor-tooling setup (P1–P13)
+
+- Non-destructive by default: AGENTS.md now says any change outside the confirmed list, however small, returns to the user before it is made, and that every confirmed item states its undo. The style guide, stack profile, and project rules open with an audit-first preface for existing projects. The canonical review contract and all 19 copies now say the same: stage 4 gives each change its undo, and noting an unconfirmed change in a report is not confirmation.
+- Setup workflow: an up-front project profile (game, Editor tooling or package repository, other) skips presets, scene templates, build guides, and runtime templates by default for tooling repositories. Recommendations are grouped in four dependency-ordered tiers with optional commit checkpoints, and a pre-first-commit check flags files over GitHub's 100 MB limit and vendor content that must not be redistributed.
+- Silent failures fixed: `Unity.gitignore` keeps `Lint.csproj` in the kit snapshot tracked; package removal keeps dependencies that only the removed package pulled in when any project content (vendor assets included) uses them; removing a render pipeline now includes cleaning its stale `GraphicsSettings` entry; `Lint.csproj` has documented edit points for owned code outside `Assets`.
+- Resource installation gained a guarded Editor-open route (auto-refresh suspended, `.meta` copied first, GUIDs read back with `AssetPathExists`, because a running Editor still maps a deleted asset's GUID to its old path). UpdateKit.md shows a complete example installation record.
+- AGENTS.md has a "This project" placeholder section; install rules say which links not to rebase. `check_installation.py --target <project>` checks a real installation read-only.
+- Smaller: `*.glb` routes to LFS; the replay evidence archives (about 5 MB) are excluded from the reference snapshot (7.2 → 1.9 MB) and stay upstream; new optional CLI Command script template (needs `com.unity.pipeline`; typed arguments, explicit `Required`, a `dry_run` flag, and a structured result, compiled and called in a Unity 6000.7.0b9 project).
+
+## 2026-11-17 — Folder rules from a mature project
+
+- SetupFolders.md: optional layered roots (a core root beside the game root, one-way dependency, core stays in `Assets` until a second project needs it), underscore-prefixed owned roots, a tests-placement decision (per feature with test asmdefs, or a central `Editor/Tests` without them; scaffold creates no test folders by default), three `Settings` levels, game-wide content folders, docs outside `Assets` with a per-folder README exception, tool-owned and generated folders, digit-leading names, either Preset location, and a one-message fast path for empty projects.
+- ReviewFolders.md: layering check (core-root references to game-root content, duplicate feature names), docs in `Assets`, generated and tool folders, loose template assets, `Settings` levels, oversized `Scripts` folders, and matching report rows.
+- `Unity.gitignore` now ignores `Assets/_Recovery/`; the version control validator checks it both ways.
+
+## 2026-11-17 — Folders first, scaffold mode, and vendor relocation
+
+- Folder setup is now the first step of project setup. The setup coordinator applies the folder layout, including vendor relocation into `Assets/ThirdPartyAssets/`, before copying resources into `Assets`, version control, and packages, so the ThirdPartyAssets ignore section covers vendor content in one rule.
+- Added an explicit scaffold mode to SetupFolders.md beside the minimal default: the full `{ProjectName}` tree with a `FeatureExample` feature and `.gitkeep` markers in empty leaf folders, with the reason they are needed. The example feature is renamed from `Inventory` to `FeatureExample`.
+- ReviewFolders.md gained vendor-relocation checks (owned dependencies such as an active render pipeline asset inside a vendor folder, hard-coded vendor paths, `Resources`), the never-committed rollback rule, an Editor-open CLI route example, and the verification set used in a real Unity 6000.7 setup.
+
+
 ## 2026-10-26 — Fresh-agent discipline pressure tests
 
 - Ran five fresh sessions with withheld expected outcomes: 38 initial cases plus 16 corrective cases, all 54 matching independently reviewed decisions. Archived frozen sources, fixture inputs, response JSON and grades separately from Unity execution evidence.

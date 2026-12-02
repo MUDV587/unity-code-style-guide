@@ -28,7 +28,9 @@ explicit user confirmation.
 3. **Choose.** The user picks any subset of IDs, "all recommended", or none. Carry over only the
    picked items; unpicked items stay proposals in the report.
 4. **Confirm.** Present the exact changes for the picked subset (files, settings, values, commands)
-   and obtain explicit user authorization before making them, including saving the report.
+   and obtain explicit user authorization before making them, including saving the report. Give
+   each change its undo: a commit checkpoint, a backup copy of a settings file, a log of moves, or
+   the trash instead of a permanent delete.
    Confirmation need not contain the literal word "yes": after the concrete scope is presented,
    "implement R1 and R3" can both select and confirm those items. Selection alone ("R1 and R3")
    chooses scope without authorizing implementation. Honor existing authorization for unchanged
@@ -41,8 +43,10 @@ explicit user confirmation.
    Changed scope needs confirmation for the changed items. In a non-interactive session, or when
    authorization is absent, stop after stage 2 and change nothing.
 
-Steps below that apply, install, or build run only after stage 4, and only for confirmed items. A new
-finding during those steps becomes a new recommendation and returns to stage 3.
+Steps below that apply, install, or build run only after stage 4, and only for confirmed items. Any
+change outside the confirmed list, however small or obviously helpful (an extra `.gitkeep`, a
+related setting), is a new recommendation: it returns to stage 3 before it is made. Noting it in a
+report is not confirmation.
 
 ## 1. Audit the candidate and evidence
 
@@ -80,6 +84,9 @@ output paths, evidence files, and acceptance checks before execution.
 | Data compatibility | Existing saves/settings survive the agreed upgrade | Copy supported old fixtures, upgrade, reopen, verify behavior, test invalid/missing data and recovery | Persistence used |
 | Performance/visuals | Meets agreed budgets and presentation expectations | Measure representative workload on named target hardware; record conditions and captures | Required support tiers |
 | Diagnostics | Failures can be traced to this build | Preserve matching symbols and build logs; verify diagnostic output avoids credentials/player secrets | Platform/toolchain applicable |
+| Crash reporting | Crashes and exceptions from players reach the team | Unity 6.2+: built-in Diagnostics replaces the deprecated Cloud Diagnostics, and data collection must be enabled in the Editor (verified November 2026). Upload this build's symbols (Dashboard or CI), trigger a test crash on a development build, and confirm it arrives. A third-party reporter is the user's choice | Players outside the team |
+| Addressables content state | A later content-only update stays possible | Archive `addressables_content_state.bin` from this full build with the release; update builds reuse it until the next full build | Addressables with remote content |
+| Development-only code absent | Cheats, debug consoles, lab scenes and test assemblies are not in the release | Inspect the build report or player assemblies for development-only assemblies and scenes | Always |
 | Distribution materials | Selected notices, content inventory, and platform requirements are accounted for | Inventory third-party dependencies/notices; record platform requirement source/date and responsible review owner | Distribution route selected |
 | Recovery | Previous artifact and compatible data recovery path are known | Retain prior artifact/fixtures; rehearse selected recovery without touching live player data | Update release |
 
