@@ -1,0 +1,30 @@
+{
+  "profiles": {
+    "unity-2022": {
+      "ref": "origin/Unity2022",
+      "sources": [
+        {
+          "source": "AgentsInstructions/CodeStyleGuide/UnityStyleGuide.md",
+          "target": "references/unity-2022/UnityStyleGuide.md"
+        },
+        {
+          "source": "AgentsInstructions/UnityTechStack/UnityTechStack.md",
+          "target": "references/unity-2022/UnityTechStack.md"
+        }
+      ]
+    },
+    "unity-6": {
+      "ref": "origin/Unity6000",
+      "sources": [
+        {
+          "source": "AgentsInstructions/CodeStyleGuide/UnityStyleGuide.md",
+          "target": "references/unity-6/UnityStyleGuide.md"
+        },
+        {
+          "source": "AgentsInstructions/UnityTechStack/UnityTechStack.md",
+          "target": "references/unity-6/UnityTechStack.md"
+        }
+      ]
+    }
+  }
+}

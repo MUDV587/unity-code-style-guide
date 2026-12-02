@@ -1,0 +1,106 @@
+---
+name: unity-code-style-guide
+description: "Unity C# development standards for Unity 2022 and Unity 6. Automatically selects the correct guidelines based on the target project's Editor version. Use when creating, modifying, refactoring, or reviewing Unity C# code."
+---
+
+# Unity Code Style Guide
+
+This skill provides version-aware Unity C# coding guidance. It supports:
+
+- Unity 2022.x (`unity-2022`)
+- Unity 6 / 6000.x (`unity-6`)
+
+## 1. Identify the target project
+
+Before applying guidelines, identify the Unity project the current task targets.
+
+- Locate the project root by finding `ProjectSettings/ProjectVersion.txt`.
+- Do not assume the current working directory is the Unity project root.
+- If multiple Unity projects are present, use the one explicitly targeted by the task.
+- If the target project is ambiguous, ask the user.
+
+## 2. Detect the Unity version
+
+Read `ProjectSettings/ProjectVersion.txt` and extract `m_EditorVersion`.
+
+| Editor version | Profile |
+|---|---|
+| 2022.x | `unity-2022` |
+| 6000.x | `unity-6` |
+
+Optional helper:
+
+```bash
+python3 scripts/detect-unity-version.py --project /path/to/UnityProject
+```
+
+Rules:
+
+- Do not guess the version.
+- If detection fails, do not load a version-specific profile; ask the user to confirm.
+- If the version is unsupported, report it and use only clearly version-neutral guidance that you have verified.
+- Do not reuse a version detected for a different project or earlier task.
+
+## 3. Load references
+
+Load only documents relevant to the current task. Never mix version-specific profiles.
+
+- Unity 2022.x: read files under `references/unity-2022/`.
+- Unity 6 (6000.x): read files under `references/unity-6/`.
+
+Current Phase 1 reference files:
+
+- `UnityStyleGuide.md` - coding and naming conventions for the selected profile.
+- `UnityTechStack.md` - project/stack/API baseline notes for the selected profile.
+
+## 4. Development workflow
+
+When implementing or changing Unity C#:
+
+1. Identify the target Unity project and Editor version.
+2. Select exactly one profile.
+3. Read relevant references for that profile.
+4. Inspect existing project code and conventions before editing.
+5. Implement the requested change.
+6. Review against the selected profile's guidance.
+7. Check Unity/package API compatibility before claiming completion.
+
+## 5. Review workflow
+
+When reviewing Unity C#:
+
+- Check naming, structure, lifecycle, resource/subscription cleanup, performance, and architecture consistency against the selected profile.
+- Check API/package compatibility for the detected Unity version.
+- Do not refactor unrelated code during review unless the user asks.
+- Report findings with file paths and concrete evidence.
+
+## 6. Validation with uloop
+
+Use existing uloop capabilities when validation is applicable. Do not reimplement Unity execution inside this skill.
+
+When appropriate:
+
+- Compile the project.
+- Inspect Unity Console/logs.
+- Run relevant EditMode/PlayMode tests.
+- Verify runtime behavior.
+
+Report what was validated and what was not.
+
+## 7. Version safety
+
+- Never apply Unity 6-only API guidance to Unity 2022 projects.
+- Never apply Unity 2022-only constraints as if they were required on Unity 6 unless the selected profile says so.
+- Do not assume API compatibility from naming; check actual Unity/package versions.
+- Preserve existing project compatibility requirements.
+
+## 8. Reporting
+
+When done, report:
+
+- Target project and detected `m_EditorVersion`.
+- Selected profile (`unity-2022` or `unity-6`).
+- References loaded.
+- Main conventions applied.
+- Validation performed.
+- Remaining compatibility concerns or unverified items.

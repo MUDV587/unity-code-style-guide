@@ -7,3 +7,9 @@
 # Local validation tool bytecode
 __pycache__/
 *.py[cod]
+
+# Temporary local design documents (outside canonical repo content)
+Designs/
+
+# Skill package build outputs
+dist/

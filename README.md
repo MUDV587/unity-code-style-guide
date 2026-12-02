@@ -1,111 +1,93 @@
-# Unity starter conventions and audits
+# Unity Code Style Guide - uloop Skill Package
 
-> **Fork note.** This is `MUDV587/unity-code-style-guide`, a fork of
-> `krogh-jacobsen/unity-code-style-guide` with a restyled naming standard: `_camelCase` private/internal
-> fields, `s_camelCase` private/internal statics (incl. static readonly), PascalCase constants at any
-> accessibility, PascalCase public/protected fields — and two lines:
->
-> | Branch | Targets |
-> |---|---|
-> | `Unity6000` | Unity 6, tracks upstream (`main` mirrors upstream; style-rename layer only) |
-> | `Unity2022` | Unity 2022.3 LTS (coroutines, `UxmlFactory`/`UxmlTraits`, no runtime data binding, NGO 1.x, `#if UNITY_6000_0_OR_NEWER`) + the restyled standard |
->
-> Sync from upstream via `scripts/sync-upstream.ps1`. The naming fork is intentional and permanent.
+This branch builds a distributable **uloop Custom Skill** package from the two canonical style lines in this repository:
 
-A selectable kit of Unity C# conventions, project setup and review instructions, script templates,
-import presets, and strategy scene templates. This repository contains documentation and resources;
-it is not a Unity project. Adapt stylistic preferences to your team and keep the policy,
-EditorConfig, templates, and examples consistent.
+- `Unity2022` -> `references/unity-2022/`
+- `Unity6000` -> `references/unity-6/`
 
-## Start here
+The `skill-package` branch contains **build tooling only**. Do not copy normative style rules here; update them in `Unity2022` / `Unity6000`, then rebuild/release the skill package.
 
-| Situation | Entry point |
-|---|---|
-| Understand the conventions | [Agent instructions](AGENTS.md) and [style guide](AgentsInstructions/CodeStyleGuide/UnityStyleGuide.md) |
-| Set up a project | [Setup workflow](AuditInstructions/SetupInstructions/README.md) |
-| Audit an existing project | [Review router](AuditInstructions/ProjectAuditGuides/ProjectReview.md); select applicable lenses |
-| Find one setup or audit topic | [Topic index](AuditInstructions/README.md) |
-| Update an installed copy | [Kit maintenance](AuditInstructions/KitMaintenance/README.md) |
-| Prepare a release | [Release readiness](AuditInstructions/ReleaseReadiness/README.md) |
-| Understand audit best-practice coverage and tradeoffs | [Research and pressure test](AuditResearch.md) |
-| Check tested compatibility | [Validation record](Validation.md) and [stack profile](AgentsInstructions/UnityTechStack/UnityTechStack.md) |
+## What it produces
 
-Skills supply execution mechanics; project choices and resolved package versions govern APIs.
-Examples illustrate specific behavior and do not prescribe an architecture.
+A GitHub Release zip with this layout:
 
-## How to install
-
-First audit the destination and confirm the selected changes through the
-[setup workflow](AuditInstructions/SetupInstructions/README.md). Use one source commit for the whole
-selection. There is no automatic installer.
-
-Keep a **reference snapshot** at `Documentation/UnityStarterKit/` outside `Assets`, preserving the
-source hierarchy. Include the files and directories listed in
-[installation.json](AuditInstructions/SetupInstructions/installation.json). This snapshot contains
-resource sources and maintenance tools as reference material; Unity resources are installed only
-when selected and copied separately into `Assets`. Exclude checkout internals, caches, and generated
-outputs. The manifest is the authoritative snapshot list; this table explains its destinations.
-
-| Source here | Destination relative to the Unity project root | Action |
-|---|---|---|
-| Manifest `snapshot_sources`, with their existing paths | `Documentation/UnityStarterKit/` | Retain complete reference hierarchy; merge or choose another location if occupied |
-| AGENTS.md | AGENTS.md | Merge conventions and routing; prefix file links with `Documentation/UnityStarterKit/`; retain local anchors; remove the repository-maintenance section |
-| CLAUDE.md | CLAUDE.md | Optional pointer to the target's root AGENTS.md; preserve existing instructions |
-| AgentsInstructions/CodeStyleGuide/EditorConfig/.editorconfig | .editorconfig | Merge selected rules; the reference copy is not the active configuration |
-| AuditInstructions/VersionControl/Unity.gitignore | .gitignore | Install the selected managed block |
-| AuditInstructions/VersionControl/Unity.gitattributes | Repository root .gitattributes | Install selected attributes and optional LFS rules |
-| AuditInstructions/ScriptTemplates/ selected template and .meta pairs | Assets/ScriptTemplates/ | Follow the template guide, including optional prerequisites |
-| AuditInstructions/Presets/ selected category contents | Assets/Settings/Presets/ matching categories | Follow the preset guide; preserve identities |
-| AuditInstructions/SceneTemplates/ selected groups and shared dependencies | Assets/{ProjectName}/SceneTemplates/ or established content root | Follow the scene-template guide's selection and clone/reference rules |
-| AuditInstructions/UnityCLI/CliScriptAndTests/ selected example assets | Assets/Examples/CliScriptAndTests/ | Optional example; follow its README and isolate tests |
-| LICENSE | ThirdPartyNotices/UnityCodeStyleGuide-LICENSE.txt | Retain attribution for reused resources; preserve unrelated notices |
-
-The root README belongs to the game; keep this kit's README in the snapshot. Adapt the snapshot's
-stack profile to the target and record that adaptation for future merges. Existing project choices
-win over starter defaults. Other instruction-entry tools can point to the target's root AGENTS.md.
-
-Inspect all conflicts before copying. Preserve existing metadata; use Editor APIs for existing
-imported assets. First installation of selected intact asset/metadata pairs with the Editor closed
-uses the [resource protocol](AuditInstructions/SetupInstructions/InstallResources.md). Keep `Tools~/`
-and documentation out of the imported selection.
-
-The repository's installation check stages this layout in a temporary fake destination and checks
-local links, anchors, case, root instruction rebasing, and the active EditorConfig copy:
-
-```sh
-python3 AuditInstructions/Tools/check_installation.py
+```text
+Assets/
+└── Editor/
+    └── UnityCodeStyleGuide/
+        └── Skill/
+            ├── SKILL.md
+            ├── references/
+            │   ├── unity-2022/
+            │   └── unity-6/
+            └── scripts/
+                └── detect-unity-version.py
 ```
 
-It does not install into your game. If you choose another layout or merge existing instructions,
-check the resulting target's links separately. Record source revision, selected groups, destination
-paths, and local adaptations in `Documentation/UnityStarterKit-installation.json` after confirmation;
-the [update workflow](AuditInstructions/KitMaintenance/UpdateKit.md) defines that record.
+The zip does **not** include `.meta` files. Unity generates them on first import in the target project.
 
-## Loading model
+## Local build
 
-| Material | Load when |
-|---|---|
-| Root AGENTS.md | Every coding session: essential rules and routing |
-| Style guide | First owned C# authoring or style-review task |
-| Setup instructions | Selected setup/configuration task |
-| Audit lenses | Selected project/change/subsystem review |
-| Examples and Unity skills | Relevant implementation or execution task |
+From this branch:
+
+```bash
+git fetch origin Unity2022 Unity6000
+python tools/skill-package/build_skill_package.py --tag local-test
+```
+
+Output:
+
+```text
+dist/unity-code-style-guide-skill-local-test.zip
+```
+
+Useful options:
+
+```bash
+python tools/skill-package/build_skill_package.py \
+  --ref-2022 origin/Unity2022 \
+  --ref-6000 origin/Unity6000 \
+  --tag skill-v0.1.0 \
+  --out dist/unity-code-style-guide-skill-skill-v0.1.0.zip
+```
+
+## Release (tag-driven)
+
+1. Ensure `Unity2022` and `Unity6000` contain the desired style content.
+2. On the `skill-package` branch, create and push a tag:
+
+```bash
+git tag skill-v0.1.0
+git push origin skill-v0.1.0
+```
+
+3. GitHub Actions builds the zip and attaches it to the GitHub Release.
+
+You can also run the workflow manually via `workflow_dispatch`; it uploads a workflow artifact.
+
+## Install in a Unity project
+
+1. Download the release zip.
+2. Extract it into the Unity project root so that `Assets/Editor/UnityCodeStyleGuide/Skill/SKILL.md` exists.
+3. From the Unity project root, install skills for your agent:
+
+```bash
+uloop skills install --claude
+# or
+uloop skills install --agents
+```
+
+4. Verify with `uloop skills list` and test in both Unity 2022.x and Unity 6000.x projects.
+
+## Phase 1 scope
+
+- One skill, two version profiles: `unity-2022` and `unity-6`.
+- Routing based on `ProjectSettings/ProjectVersion.txt` (`m_EditorVersion`).
+- No normative style duplication in `SKILL.md`; rules live in generated references.
+- `common/` extraction is deferred to a later phase after actual diff review.
 
 ## Maintenance
 
-```sh
-python3 AuditInstructions/Tools/validate_all.py
-python3 AgentsInstructions/CodeStyleGuide/Tools~/check_naming.py
-```
-
-The first command checks repository links, anchors, GUIDs, instruction contracts, installation staging,
-and each topic validator. The second proves naming-rule intersections with actual Roslyn diagnostics.
-Use `--require-dotnet` on the first command to fail when its .NET style checks cannot run.
-[Repository CI](.github/workflows/repository-checks.yml) runs both commands on pull requests, pushes
-to main, and manual dispatch. It validates this kit; it does not run Unity tests or build a game.
-Target-project CI templates remain a separate optional installation.
-
-Follow [AGENTS.md](AGENTS.md) when maintaining the kit. Record changes in
-[CHANGELOG.md](CHANGELOG.md) and actual evidence and limits in [Validation.md](Validation.md).
-
-License: [MIT](LICENSE).
+- Style rule changes: edit `Unity2022` / `Unity6000`.
+- Packaging/routing changes: edit this `skill-package` branch.
+- To add packaged files, update `tools/skill-package/sources.phase1.json`.
