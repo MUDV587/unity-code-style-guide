@@ -2,7 +2,20 @@
   
 There may be no single right way to write C#, but agreeing on one removes the guesswork. You focus on the solution, and your team and your LLM follow the same consistent rules which ultimately leads to a higher code base quality.
 
+> **Fork note.** This is `MUDV587/unity-code-style-guide`, a fork of
+> `krogh-jacobsen/unity-code-style-guide` with a restyled naming standard: `_camelCase` private/internal
+> fields, `s_camelCase` private/internal statics (incl. static readonly), PascalCase constants at any
+> accessibility, PascalCase public/protected fields — and two lines:
+>
+> | Branch | Targets |
+> |---|---|
+> | `Unity6000` | Unity 6, tracks upstream (`main` mirrors upstream; style-rename layer only) |
+> | `Unity2022` | Unity 2022.3 LTS (coroutines, `UxmlFactory`/`UxmlTraits`, no runtime data binding, NGO 1.x, `#if UNITY_6000_0_OR_NEWER`) + the restyled standard |
+>
+> Sync from upstream via `scripts/sync-upstream.ps1`. The naming fork is intentional and permanent.
+
 This [Unity C# style guide](AgentsInstructions/CodeStyleGuide/README.md) is built to work well with LLM assistants and focus on Unity 6.7 and newer projects. It combines industry standard C# and general Unity best practices with a few opinionated conventions that are easy to adapt to your own.
+
 
 Originally an appendix to the popular ebook *Unity C# style guide for Unity 6*, which I co-authored, the repo now also includes LLM agent instructions and audit files.
 

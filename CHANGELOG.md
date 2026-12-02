@@ -1,5 +1,17 @@
 # Change log
 
+## 2026-11-17 — Fork: .NET Runtime naming standard
+
+- Restyled to the .NET Runtime team coding style: `_`camelCase private/internal instance fields, `s_`camelCase private/internal static fields (including static readonly), PascalCase constants at any accessibility (const implies static), PascalCase public/protected fields, `I`PascalCase interfaces, PascalCase local constants; Allman braces retained
+- `EditorConfig/.editorconfig` regenerated: rules ordered by Roslyn specificity (const,static > static > none), explicit `IDE1006 = warning`, `var` preferences aligned with the style (`var_for_built_in_types`/`var_when_type_is_apparent`/`var_elsewhere` all `true:suggestion`), expression-bodied single-line members preferred, max line length 140
+- `UnityStyleGuide.md` and `README.md` (rationale) updated with the new rules and member ordering (access level public → internal → protected → private; static before instance; fields `const` → `static readonly` → `static` → instance, `[SerializeField]` first; constructors after fields, before properties)
+- `check_naming.py`, `NamingFixture/{Good,Bad}.cs` updated; verified against SDK 10.0.302 Roslyn: good fixture 0 IDE1006 diagnostics, bad fixture seven expected diagnostics at lines 1,2,5,6,7,8,12 (local constants now covered by `Compute()` in both fixtures); `EditorConfig/README.md` troubleshooting path updated to `AgentsInstructions/CodeStyleGuide/Tools~/check_naming.py`
+- Example code restyled: scene-template C# sources (`StrategyCameraController`, `PreviewScreen`, `AuthorSceneTemplates`, `CaptureSceneTemplates`, `SceneTemplateValidation`, tests), script templates (`Object Pool Handler`, `Awaitable Operation`, `UI Toolkit View`), and CI validator fixture (`CLEAN_PLAYER`)
+- Serialized scene asset patched to keep binding with the renamed `StrategyCameraController` fields (`StrategyCameraRig.prefab` — 16 field keys migrated, no GUIDs touched)
+- `ContinuousIntegration/README.md` example updated; historical replay evidence (`Tools/replay_results_*.json`) intentionally untouched
+- Added `scripts/sync-upstream.ps1` (ff-only main sync, layered merges into `Unity6000`/`Unity2022`)
+- This fork intentionally diverges from upstream on naming; sync conflicts are expected in the style-rename files
+
 ## 2026-11-23 — Player compile check, Unity analyzers, and a ratchet starter set
 
 - SetupEnforcement.md has a new step 5: a copyable EditMode test that compiles the player scripts for the active build target with `PlayerBuildInterface.CompilePlayerScripts` and fails with the file and line of each error. It catches runtime code that uses `UnityEditor` and compiles only in the Editor, in about 2 seconds.
@@ -131,6 +143,7 @@ A read-only run of `SetupEnforcement.md` against a real layered project showed t
 - Folder setup is now the first step of project setup. The setup coordinator applies the folder layout, including vendor relocation into `Assets/ThirdPartyAssets/`, before copying resources into `Assets`, version control, and packages, so the ThirdPartyAssets ignore section covers vendor content in one rule.
 - Added an explicit scaffold mode to SetupFolders.md beside the minimal default: the full `{ProjectName}` tree with a `FeatureExample` feature and `.gitkeep` markers in empty leaf folders, with the reason they are needed. The example feature is renamed from `Inventory` to `FeatureExample`.
 - ReviewFolders.md gained vendor-relocation checks (owned dependencies such as an active render pipeline asset inside a vendor folder, hard-coded vendor paths, `Resources`), the never-committed rollback rule, an Editor-open CLI route example, and the verification set used in a real Unity 6000.7 setup.
+
 
 ## 2026-10-26 — Fresh-agent discipline pressure tests
 

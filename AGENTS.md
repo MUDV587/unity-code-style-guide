@@ -22,9 +22,15 @@ Installers replace these placeholders with the target's facts; this starter repo
 
 ## Working rules
 
+- This is a fork of `krogh-jacobsen/unity-code-style-guide` with a restyled naming standard (`_camelCase`
+  fields, `s_camelCase` statics, PascalCase constants, IDE1006 warning). Two lines: `Unity6000` tracks
+  Unity 6 (`Awaitable`, `[UxmlElement]`, URP Render Graph are available there); `Unity2022` tracks
+  Unity 2022.3 LTS (coroutines, `UxmlFactory`/`UxmlTraits`, no runtime data binding). Select the line
+  matching the target Editor — do not introduce APIs from one line into the other.
 - Before the first owned C# change, read [the style policy](AgentsInstructions/CodeStyleGuide/UnityStyleGuide.md).
-  Use `m_` private instance fields, `k_` private constants, `s_` private statics, camelCase after the
-  prefix, Allman braces, explicit `private`, and properties for access. The policy defines exceptions.
+  Use `_camelCase` private/internal instance fields, PascalCase constants at any accessibility,
+  `s_camelCase` private/internal statics (including static readonly), Allman braces, explicit `private`,
+  and properties for access. The policy defines exceptions.
 - Read the target's actual engine/packages and selected systems before choosing APIs. Project
   decisions take precedence over generic skill defaults. Change a selected system only within the
   user's scope and update its configuration reference.

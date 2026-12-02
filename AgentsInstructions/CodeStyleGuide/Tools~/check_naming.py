@@ -1,7 +1,7 @@
 """Check real Roslyn IDE1006 naming diagnostics; requires the .NET 10 SDK (dotnet format).
 
 Default (no arguments): self-test. The kit's .editorconfig must produce no diagnostics on
-NamingFixture/Good.cs and exactly six, one per rule intersection, on NamingFixture/Bad.cs.
+NamingFixture/Good.cs and exactly seven, one per rule intersection, on NamingFixture/Bad.cs.
 
 --target <project> [--editorconfig <file>] [--exclude NAME ...] [--json-out FILE]:
 read-only count of naming-rule violations in a Unity project's owned C#, split into runtime,
@@ -68,19 +68,19 @@ def self_test():
                 if result.returncode or diagnostics: raise SystemExit("Good naming fixture failed:\n" + result.stdout + result.stderr)
             else:
                 if result.returncode != 2 or len(diagnostics) != len(EXPECTED):
-                    raise SystemExit("Expected six naming diagnostics:\n" + result.stdout + result.stderr + str(diagnostics))
+                    raise SystemExit("Expected seven naming diagnostics:\n" + result.stdout + result.stderr + str(diagnostics))
                 # One diagnostic at each deliberately invalid declaration proves rule intersections.
                 lines = {change["LineNumber"] for change in diagnostics}
-                if lines != {1, 2, 5, 6, 7, 8}: raise SystemExit("Unexpected diagnostic locations: " + str(lines))
+                if lines != {1, 2, 5, 6, 7, 8, 12}: raise SystemExit("Unexpected diagnostic locations: " + str(lines))
                 by_line = {change["LineNumber"]: change["FormatDescription"] for change in diagnostics}
-                expected_messages = {1: "Missing prefix: 'I'", 2: "upper case", 5: "Missing prefix: 'm_'",
-                                     6: "Missing prefix: 's_'", 7: "Missing prefix: 'k_'", 8: "upper case"}
+                expected_messages = {1: "Missing prefix: 'I'", 2: "upper case", 5: "Missing prefix: '_'",
+                                     6: "Missing prefix: 's_'", 7: "upper case", 8: "upper case", 12: "upper case"}
                 if not all(fragment in by_line[line] for line, fragment in expected_messages.items()):
                     raise SystemExit("Unexpected naming rule selection: " + str(by_line))
                 # The --target classifier must name the rule behind each message.
                 rules = naming_rules(KIT_EDITORCONFIG)
                 names = {classify(change["FormatDescription"], "", rules) for change in diagnostics}
-                if not {"const_fields_should_have_k_prefix", "static_fields_should_have_s_prefix"} <= names:
+                if "static_fields_should_have_s_prefix" not in names:
                     raise SystemExit("Rule classifier failed: " + str(names))
             print(f"{fixture}: {len(diagnostics)} IDE1006 diagnostics (expected)")
     print("Naming intersections verified with " + subprocess.check_output(["dotnet", "--version"], text=True).strip())
@@ -113,7 +113,7 @@ def classify(message, line_text, rules):
     if "lower case" in message:
         return "camelCase after the prefix"
     detail = re.sub(r"^.*?Naming rule violation:\s*", "", message)
-    return re.sub(r"'[^']*'", "'…'", detail).split(":")[0].strip() or message
+    return re.sub(r"'[^']*'", "'鈥?", detail).split(":")[0].strip() or message
 
 
 def code_group(rel, text):
