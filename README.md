@@ -95,7 +95,7 @@ uloop skills install --agents
 
 ## Companion resources
 
-Build a companion resources zip (EditorConfig + ScriptTemplates for both profiles):
+Build a companion resources zip (EditorConfig + Presets + VersionControl templates + ScriptTemplates for both profiles):
 
 ```bash
 uv run python tools/skill-package/build_companion_resources.py --tag local-test
@@ -105,6 +105,8 @@ Output: `dist/unity-code-style-guide-resources-local-test.zip`
 
 Contents:
 - `EditorConfig/.editorconfig`
+- `Presets/` (shared `.preset` + `.meta`)
+- `VersionControl/Unity.gitignore`, `VersionControl/Unity.gitattributes`
 - `ScriptTemplates/unity-2022/` (Unity 2022.3 templates)
 - `ScriptTemplates/unity-6000/` (Unity 6 templates)
 

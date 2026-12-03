@@ -118,13 +118,17 @@ def build_resources_package(
             "This zip contains companion resources for the uloop skill package.\n\n"
             "## Contents\n\n"
             "- `EditorConfig/.editorconfig`: shared EditorConfig for the coding standard.\n"
+            "- `Presets/`: shared Unity import presets (`.preset` + `.meta`).\n"
+            "- `VersionControl/Unity.gitignore` and `VersionControl/Unity.gitattributes`: version control templates.\n"
             "- `ScriptTemplates/unity-2022/`: script templates for Unity 2022.3 projects.\n"
             "- `ScriptTemplates/unity-6000/`: script templates for Unity 6 projects.\n\n"
             "## Install\n\n"
             "- Copy `EditorConfig/.editorconfig` to your Unity project root as `.editorconfig` (merge if needed).\n"
-            "- Copy the template files from the matching profile folder into your Unity project's `Assets/ScriptTemplates/`.\n"
+            "- Copy selected preset files from `Presets/` into your project's preset location (for example `Assets/Settings/Presets/`) and keep `.meta` files.\n"
+            "- Copy `VersionControl/Unity.gitignore` / `Unity.gitattributes` to your project root as `.gitignore` / `.gitattributes` (merge with existing files).\n"
+            "- Copy template files from the matching profile folder into your Unity project's `Assets/ScriptTemplates/`.\n"
             "  Keep `.meta` files with their `.txt` templates.\n"
-            "- Restart the Unity Editor to refresh the Script Templates menu.\n\n"
+            "- Restart the Unity Editor to refresh imported assets/templates as needed.\n\n"
             "These are project assets/configuration files; install them intentionally and review diffs before committing.\n",
             encoding="utf-8",
             newline="\n",

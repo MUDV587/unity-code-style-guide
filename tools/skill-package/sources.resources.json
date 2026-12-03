@@ -5,6 +5,118 @@
       {
         "source": "AgentsInstructions/CodeStyleGuide/EditorConfig/.editorconfig",
         "target": "EditorConfig/.editorconfig"
+      },
+      {
+        "source": "AuditInstructions/Presets/Animations/FBXAnimationImporter.preset",
+        "target": "Presets/Animations/FBXAnimationImporter.preset"
+      },
+      {
+        "source": "AuditInstructions/Presets/Animations/FBXAnimationImporter.preset.meta",
+        "target": "Presets/Animations/FBXAnimationImporter.preset.meta"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/AmbienceAudioImporter.preset",
+        "target": "Presets/Audio/AmbienceAudioImporter.preset"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/AmbienceAudioImporter.preset.meta",
+        "target": "Presets/Audio/AmbienceAudioImporter.preset.meta"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/LayeredAmbienceAudioImporter.preset",
+        "target": "Presets/Audio/LayeredAmbienceAudioImporter.preset"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/LayeredAmbienceAudioImporter.preset.meta",
+        "target": "Presets/Audio/LayeredAmbienceAudioImporter.preset.meta"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/MusicAudioImporter.preset",
+        "target": "Presets/Audio/MusicAudioImporter.preset"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/MusicAudioImporter.preset.meta",
+        "target": "Presets/Audio/MusicAudioImporter.preset.meta"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/SFXAudioImporter.preset",
+        "target": "Presets/Audio/SFXAudioImporter.preset"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/SFXAudioImporter.preset.meta",
+        "target": "Presets/Audio/SFXAudioImporter.preset.meta"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/SpatialSFXAudioImporter.preset",
+        "target": "Presets/Audio/SpatialSFXAudioImporter.preset"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/SpatialSFXAudioImporter.preset.meta",
+        "target": "Presets/Audio/SpatialSFXAudioImporter.preset.meta"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/UIAudioImporter.preset",
+        "target": "Presets/Audio/UIAudioImporter.preset"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/UIAudioImporter.preset.meta",
+        "target": "Presets/Audio/UIAudioImporter.preset.meta"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/UIShortAudioImporter.preset",
+        "target": "Presets/Audio/UIShortAudioImporter.preset"
+      },
+      {
+        "source": "AuditInstructions/Presets/Audio/UIShortAudioImporter.preset.meta",
+        "target": "Presets/Audio/UIShortAudioImporter.preset.meta"
+      },
+      {
+        "source": "AuditInstructions/Presets/Models/FBXModelImporter.preset",
+        "target": "Presets/Models/FBXModelImporter.preset"
+      },
+      {
+        "source": "AuditInstructions/Presets/Models/FBXModelImporter.preset.meta",
+        "target": "Presets/Models/FBXModelImporter.preset.meta"
+      },
+      {
+        "source": "AuditInstructions/Presets/Textures/AlbedoTextureImporter.preset",
+        "target": "Presets/Textures/AlbedoTextureImporter.preset"
+      },
+      {
+        "source": "AuditInstructions/Presets/Textures/AlbedoTextureImporter.preset.meta",
+        "target": "Presets/Textures/AlbedoTextureImporter.preset.meta"
+      },
+      {
+        "source": "AuditInstructions/Presets/Textures/MaskTextureImporter.preset",
+        "target": "Presets/Textures/MaskTextureImporter.preset"
+      },
+      {
+        "source": "AuditInstructions/Presets/Textures/MaskTextureImporter.preset.meta",
+        "target": "Presets/Textures/MaskTextureImporter.preset.meta"
+      },
+      {
+        "source": "AuditInstructions/Presets/Textures/NormalTextureImporter.preset",
+        "target": "Presets/Textures/NormalTextureImporter.preset"
+      },
+      {
+        "source": "AuditInstructions/Presets/Textures/NormalTextureImporter.preset.meta",
+        "target": "Presets/Textures/NormalTextureImporter.preset.meta"
+      },
+      {
+        "source": "AuditInstructions/Presets/Textures/UISpriteTextureImporter.preset",
+        "target": "Presets/Textures/UISpriteTextureImporter.preset"
+      },
+      {
+        "source": "AuditInstructions/Presets/Textures/UISpriteTextureImporter.preset.meta",
+        "target": "Presets/Textures/UISpriteTextureImporter.preset.meta"
+      },
+      {
+        "source": "AuditInstructions/VersionControl/Unity.gitignore",
+        "target": "VersionControl/Unity.gitignore"
+      },
+      {
+        "source": "AuditInstructions/VersionControl/Unity.gitattributes",
+        "target": "VersionControl/Unity.gitattributes"
       }
     ]
   },
