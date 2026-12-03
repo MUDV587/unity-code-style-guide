@@ -45,13 +45,16 @@ Rules:
 
 Load only documents relevant to the current task. Never mix version-specific profiles.
 
-- Unity 2022.x: read files under `references/unity-2022/`.
-- Unity 6 (6000.x): read files under `references/unity-6000/`.
+1. Load common guidance first: `references/common/`.
+2. Then load exactly one version profile:
+   - Unity 2022.x: `references/unity-2022/`
+   - Unity 6 (6000.x): `references/unity-6000/`
 
-Current Phase 1 reference files:
+Current reference files:
 
-- `UnityStyleGuide.md` - coding and naming conventions for the selected profile.
-- `UnityTechStack.md` - project/stack/API baseline notes for the selected profile.
+- `common/UnityRules.md` - shared Unity project rules and silent-bug prevention guidance.
+- `<profile>/UnityStyleGuide.md` - coding and naming conventions for the selected profile.
+- `<profile>/UnityTechStack.md` - project/stack/API baseline notes for the selected profile.
 
 ## 4. Development workflow
 

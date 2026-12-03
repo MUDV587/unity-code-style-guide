@@ -69,6 +69,7 @@ def build_skill_package(
 ) -> dict:
     config = load_sources(sources_path)
     profiles = config["profiles"]
+    common = config.get("common")
 
     if not template_path.is_file():
         raise FileNotFoundError(f"SKILL template not found: {template_path}")
@@ -76,11 +77,19 @@ def build_skill_package(
         raise FileNotFoundError(f"detect script not found: {detect_script_path}")
 
     resolved_refs: dict[str, str] = {}
+
+    groups: list[tuple[str, dict]] = []
+    if common is not None:
+        if not isinstance(common, dict):
+            raise ValueError("'common' must be an object")
+        groups.append(("common", common))
     for name, profile in profiles.items():
         if not isinstance(profile, dict):
             raise ValueError(f"profile '{name}' must be an object")
-        ref = resolve_ref(name, profile, ref_overrides)
-        # Verify ref resolves
+        groups.append((name, profile))
+
+    for name, group in groups:
+        ref = resolve_ref(name, group, ref_overrides)
         run_git(repo_root, ["rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"])
         resolved_refs[name] = ref
 
@@ -91,25 +100,24 @@ def build_skill_package(
 
         copied_files: list[dict[str, str]] = []
 
-        for profile_name, profile in profiles.items():
-            ref = resolved_refs[profile_name]
-            sources = profile.get("sources")
+        for group_name, group in groups:
+            ref = resolved_refs[group_name]
+            sources = group.get("sources")
             if not isinstance(sources, list) or not sources:
-                raise ValueError(f"profile '{profile_name}' has no sources")
+                raise ValueError(f"group '{group_name}' has no sources")
             for entry in sources:
                 if not isinstance(entry, dict):
-                    raise ValueError(f"profile '{profile_name}' has invalid source entry")
+                    raise ValueError(f"group '{group_name}' has invalid source entry")
                 source = entry.get("source")
                 target = entry.get("target")
                 if not isinstance(source, str) or not source.strip():
-                    raise ValueError(f"profile '{profile_name}' has source entry without source")
+                    raise ValueError(f"group '{group_name}' has source entry without source")
                 if not isinstance(target, str) or not target.strip():
-                    raise ValueError(f"profile '{profile_name}' has source entry without target")
+                    raise ValueError(f"group '{group_name}' has source entry without target")
                 source = source.strip().replace("\\", "/")
                 target = target.strip().replace("\\", "/")
                 content = git_show_file(repo_root, ref, source)
                 target_path = skill_dir / Path(target)
-                # Ensure target stays within skill_dir
                 resolved_target = target_path.resolve()
                 resolved_skill_dir = skill_dir.resolve()
                 if not str(resolved_target).startswith(str(resolved_skill_dir)):
@@ -118,7 +126,7 @@ def build_skill_package(
                 target_path.write_bytes(content)
                 copied_files.append(
                     {
-                        "profile": profile_name,
+                        "profile": group_name,
                         "ref": ref,
                         "source": source,
                         "target": str(SKILL_ROOT / target).replace("\\", "/"),
@@ -166,6 +174,7 @@ def build_skill_package(
 def parse_args() -> argparse.Namespace:
     script_dir = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description="Build Unity Code Style Guide uloop skill package zip")
+    parser.add_argument("--ref-common", dest="ref_common", default=None, help="Git ref for common sources")
     parser.add_argument("--ref-2022", dest="ref_2022", default=None, help="Git ref for Unity 2022 sources")
     parser.add_argument("--ref-6000", dest="ref_6000", default=None, help="Git ref for Unity 6000 sources")
     parser.add_argument(
@@ -217,6 +226,8 @@ def main() -> int:
         out_path = (repo_root / "dist" / name).resolve()
 
     ref_overrides = {}
+    if args.ref_common:
+        ref_overrides["common"] = args.ref_common
     if args.ref_2022:
         ref_overrides["unity-2022"] = args.ref_2022
     if args.ref_6000:

@@ -18,6 +18,7 @@ Assets/
         └── Skill/
             ├── SKILL.md
             ├── references/
+            │   ├── common/
             │   ├── unity-2022/
             │   └── unity-6000/
             └── scripts/

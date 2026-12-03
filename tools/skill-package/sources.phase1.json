@@ -1,4 +1,13 @@
 {
+  "common": {
+    "ref": "origin/Unity6000",
+    "sources": [
+      {
+        "source": "AgentsInstructions/UnityProjectRules/UnityRules.md",
+        "target": "references/common/UnityRules.md"
+      }
+    ]
+  },
   "profiles": {
     "unity-2022": {
       "ref": "origin/Unity2022",
