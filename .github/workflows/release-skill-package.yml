@@ -37,39 +37,54 @@ jobs:
             TAG="manual-${GITHUB_RUN_ID}"
           fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
-          echo "zip=dist/unity-code-style-guide-skill-${TAG}.zip" >> "$GITHUB_OUTPUT"
+          echo "skill_zip=dist/unity-code-style-guide-skill-${TAG}.zip" >> "$GITHUB_OUTPUT"
+          echo "resources_zip=dist/unity-code-style-guide-resources-${TAG}.zip" >> "$GITHUB_OUTPUT"
 
       - name: Build skill package
         run: |
           python tools/skill-package/build_skill_package.py \
             --tag "${{ steps.pkg.outputs.tag }}" \
-            --out "${{ steps.pkg.outputs.zip }}"
+            --out "${{ steps.pkg.outputs.skill_zip }}"
 
-      - name: Upload workflow artifact
+      - name: Build companion resources package
+        run: |
+          python tools/skill-package/build_companion_resources.py \
+            --tag "${{ steps.pkg.outputs.tag }}" \
+            --out "${{ steps.pkg.outputs.resources_zip }}"
+
+      - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: unity-code-style-guide-skill-${{ steps.pkg.outputs.tag }}
-          path: ${{ steps.pkg.outputs.zip }}
+          name: unity-code-style-guide-${{ steps.pkg.outputs.tag }}
+          path: |
+            ${{ steps.pkg.outputs.skill_zip }}
+            ${{ steps.pkg.outputs.resources_zip }}
           if-no-files-found: error
 
       - name: Publish GitHub Release
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:
-          files: ${{ steps.pkg.outputs.zip }}
+          files: |
+            ${{ steps.pkg.outputs.skill_zip }}
+            ${{ steps.pkg.outputs.resources_zip }}
           generate_release_notes: false
           body: |
-            Unity Code Style Guide uloop skill package.
+            Unity Code Style Guide uloop skill package and companion resources.
 
-            ## Install
-            1. Download the zip from this release.
+            ## Skill package
+            1. Download `unity-code-style-guide-skill-<tag>.zip`.
             2. Extract it into your Unity project root so that `Assets/Editor/UnityCodeStyleGuide/Skill/SKILL.md` exists.
             3. In the Unity project root, run:
                - `uloop skills install --claude`
                - or `uloop skills install --agents`
-            4. Unity will generate `.meta` files for imported assets on first import; commit them as appropriate for your project.
+
+            ## Companion resources (optional)
+            - Download `unity-code-style-guide-resources-<tag>.zip`.
+            - Copy `EditorConfig/.editorconfig` to your project root (merge with existing `.editorconfig` if needed).
+            - Copy templates from `ScriptTemplates/unity-2022/` or `ScriptTemplates/unity-6000/` into `Assets/ScriptTemplates/`.
 
             ## Notes
             - Supports Unity 2022.x (`unity-2022`) and Unity 6 / 6000.x (`unity-6000`).
             - The skill routes by `ProjectSettings/ProjectVersion.txt` in the target Unity project.
-            - This package contains generated references from the `Unity2022` and `Unity6000` style lines.
+            - `.meta` files for imported assets are generated/managed by Unity in your project.

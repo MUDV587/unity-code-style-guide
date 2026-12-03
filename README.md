@@ -92,3 +92,20 @@ uloop skills install --agents
 - Style rule changes: edit `Unity2022` / `Unity6000`.
 - Packaging/routing changes: edit this `skill-package` branch.
 - To add packaged files, update `tools/skill-package/sources.phase1.json`.
+
+## Companion resources
+
+Build a companion resources zip (EditorConfig + ScriptTemplates for both profiles):
+
+```bash
+uv run python tools/skill-package/build_companion_resources.py --tag local-test
+```
+
+Output: `dist/unity-code-style-guide-resources-local-test.zip`
+
+Contents:
+- `EditorConfig/.editorconfig`
+- `ScriptTemplates/unity-2022/` (Unity 2022.3 templates)
+- `ScriptTemplates/unity-6000/` (Unity 6 templates)
+
+The tag-driven GitHub workflow publishes both the skill zip and the companion resources zip.

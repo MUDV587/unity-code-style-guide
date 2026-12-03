@@ -1,0 +1,327 @@
+{
+  "common": {
+    "ref": "origin/Unity6000",
+    "sources": [
+      {
+        "source": "AgentsInstructions/CodeStyleGuide/EditorConfig/.editorconfig",
+        "target": "EditorConfig/.editorconfig"
+      }
+    ]
+  },
+  "profiles": {
+    "unity-2022": {
+      "ref": "origin/Unity2022",
+      "sources": [
+        {
+          "source": "AuditInstructions/ScriptTemplates/1-Scripting__MonoBehaviour Script-NewMonoBehaviourScript.cs.txt",
+          "target": "ScriptTemplates/unity-2022/1-Scripting__MonoBehaviour Script-NewMonoBehaviourScript.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/1-Scripting__MonoBehaviour Script-NewMonoBehaviourScript.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/1-Scripting__MonoBehaviour Script-NewMonoBehaviourScript.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/2-Scripting__ScriptableObject Script-NewConfigDataSO.cs.txt",
+          "target": "ScriptTemplates/unity-2022/2-Scripting__ScriptableObject Script-NewConfigDataSO.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/2-Scripting__ScriptableObject Script-NewConfigDataSO.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/2-Scripting__ScriptableObject Script-NewConfigDataSO.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/3-Scripting__Empty C# Script-NewEmptyCSharpScript.cs.txt",
+          "target": "ScriptTemplates/unity-2022/3-Scripting__Empty C# Script-NewEmptyCSharpScript.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/3-Scripting__Empty C# Script-NewEmptyCSharpScript.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/3-Scripting__Empty C# Script-NewEmptyCSharpScript.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/4-Scripting__UI Toolkit View-NewUIToolkitViewScript.cs.txt",
+          "target": "ScriptTemplates/unity-2022/4-Scripting__UI Toolkit View-NewUIToolkitViewScript.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/4-Scripting__UI Toolkit View-NewUIToolkitViewScript.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/4-Scripting__UI Toolkit View-NewUIToolkitViewScript.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/5-Scripting__Interface-INewInterface.cs.txt",
+          "target": "ScriptTemplates/unity-2022/5-Scripting__Interface-INewInterface.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/5-Scripting__Interface-INewInterface.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/5-Scripting__Interface-INewInterface.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/10-Scripting__Unit Test PlayMode-NewPlayModeTest.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/10-Scripting__Unit Test PlayMode-NewPlayModeTest.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/10-Scripting__Unit Test PlayMode-NewPlayModeTest.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/10-Scripting__Unit Test PlayMode-NewPlayModeTest.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/11-Scripting__Static Event-NewStaticEvent.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/11-Scripting__Static Event-NewStaticEvent.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/11-Scripting__Static Event-NewStaticEvent.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/11-Scripting__Static Event-NewStaticEvent.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/12-Scripting__Object Pool Handler-NewObjectPoolHandler.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/12-Scripting__Object Pool Handler-NewObjectPoolHandler.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/12-Scripting__Object Pool Handler-NewObjectPoolHandler.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/12-Scripting__Object Pool Handler-NewObjectPoolHandler.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/14-Scripting__NetworkBehaviour-NewNetworkBehaviour.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/14-Scripting__NetworkBehaviour-NewNetworkBehaviour.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/14-Scripting__NetworkBehaviour-NewNetworkBehaviour.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/14-Scripting__NetworkBehaviour-NewNetworkBehaviour.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/15-Scripting__UI Toolkit Custom Editor-NewUIToolkitEditor.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/15-Scripting__UI Toolkit Custom Editor-NewUIToolkitEditor.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/15-Scripting__UI Toolkit Custom Editor-NewUIToolkitEditor.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/15-Scripting__UI Toolkit Custom Editor-NewUIToolkitEditor.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/16-Scripting__UI Toolkit Editor Window-NewUIToolkitWindow.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/16-Scripting__UI Toolkit Editor Window-NewUIToolkitWindow.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/16-Scripting__UI Toolkit Editor Window-NewUIToolkitWindow.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/16-Scripting__UI Toolkit Editor Window-NewUIToolkitWindow.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/17-Scripting__UI Toolkit Property Drawer-NewUIToolkitDrawer.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/17-Scripting__UI Toolkit Property Drawer-NewUIToolkitDrawer.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/17-Scripting__UI Toolkit Property Drawer-NewUIToolkitDrawer.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/17-Scripting__UI Toolkit Property Drawer-NewUIToolkitDrawer.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/18-Scripting__Coroutine Operation-NewCoroutineOperation.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/18-Scripting__Coroutine Operation-NewCoroutineOperation.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/18-Scripting__Coroutine Operation-NewCoroutineOperation.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/18-Scripting__Coroutine Operation-NewCoroutineOperation.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/19-Scripting__CLI Command-NewCliCommand.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/19-Scripting__CLI Command-NewCliCommand.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/19-Scripting__CLI Command-NewCliCommand.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/19-Scripting__CLI Command-NewCliCommand.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/6-Scripting__Custom Editor-NewCustomEditor.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/6-Scripting__Custom Editor-NewCustomEditor.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/6-Scripting__Custom Editor-NewCustomEditor.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/6-Scripting__Custom Editor-NewCustomEditor.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/7-Scripting__Editor Window-NewEditorWindow.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/7-Scripting__Editor Window-NewEditorWindow.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/7-Scripting__Editor Window-NewEditorWindow.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/7-Scripting__Editor Window-NewEditorWindow.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/8-Scripting__Property Drawer-NewPropertyDrawer.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/8-Scripting__Property Drawer-NewPropertyDrawer.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/8-Scripting__Property Drawer-NewPropertyDrawer.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/8-Scripting__Property Drawer-NewPropertyDrawer.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/9-Scripting__Unit Test EditMode-NewEditModeTest.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/9-Scripting__Unit Test EditMode-NewEditModeTest.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/9-Scripting__Unit Test EditMode-NewEditModeTest.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/9-Scripting__Unit Test EditMode-NewEditModeTest.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/ReferenceOnly/13-Scripting__State-NewState.cs.txt",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/ReferenceOnly/13-Scripting__State-NewState.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/ReferenceOnly/13-Scripting__State-NewState.cs.txt.meta",
+          "target": "ScriptTemplates/unity-2022/OptionalScriptTemplates/ReferenceOnly/13-Scripting__State-NewState.cs.txt.meta"
+        }
+      ]
+    },
+    "unity-6000": {
+      "ref": "origin/Unity6000",
+      "sources": [
+        {
+          "source": "AuditInstructions/ScriptTemplates/1-Scripting__MonoBehaviour Script-NewMonoBehaviourScript.cs.txt",
+          "target": "ScriptTemplates/unity-6000/1-Scripting__MonoBehaviour Script-NewMonoBehaviourScript.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/1-Scripting__MonoBehaviour Script-NewMonoBehaviourScript.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/1-Scripting__MonoBehaviour Script-NewMonoBehaviourScript.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/2-Scripting__ScriptableObject Script-NewConfigDataSO.cs.txt",
+          "target": "ScriptTemplates/unity-6000/2-Scripting__ScriptableObject Script-NewConfigDataSO.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/2-Scripting__ScriptableObject Script-NewConfigDataSO.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/2-Scripting__ScriptableObject Script-NewConfigDataSO.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/3-Scripting__Empty C# Script-NewEmptyCSharpScript.cs.txt",
+          "target": "ScriptTemplates/unity-6000/3-Scripting__Empty C# Script-NewEmptyCSharpScript.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/3-Scripting__Empty C# Script-NewEmptyCSharpScript.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/3-Scripting__Empty C# Script-NewEmptyCSharpScript.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/4-Scripting__UI Toolkit View-NewUIToolkitViewScript.cs.txt",
+          "target": "ScriptTemplates/unity-6000/4-Scripting__UI Toolkit View-NewUIToolkitViewScript.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/4-Scripting__UI Toolkit View-NewUIToolkitViewScript.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/4-Scripting__UI Toolkit View-NewUIToolkitViewScript.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/5-Scripting__Interface-INewInterface.cs.txt",
+          "target": "ScriptTemplates/unity-6000/5-Scripting__Interface-INewInterface.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/5-Scripting__Interface-INewInterface.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/5-Scripting__Interface-INewInterface.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/10-Scripting__Unit Test PlayMode-NewPlayModeTest.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/10-Scripting__Unit Test PlayMode-NewPlayModeTest.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/10-Scripting__Unit Test PlayMode-NewPlayModeTest.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/10-Scripting__Unit Test PlayMode-NewPlayModeTest.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/11-Scripting__Static Event-NewStaticEvent.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/11-Scripting__Static Event-NewStaticEvent.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/11-Scripting__Static Event-NewStaticEvent.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/11-Scripting__Static Event-NewStaticEvent.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/12-Scripting__Object Pool Handler-NewObjectPoolHandler.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/12-Scripting__Object Pool Handler-NewObjectPoolHandler.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/12-Scripting__Object Pool Handler-NewObjectPoolHandler.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/12-Scripting__Object Pool Handler-NewObjectPoolHandler.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/14-Scripting__NetworkBehaviour-NewNetworkBehaviour.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/14-Scripting__NetworkBehaviour-NewNetworkBehaviour.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/14-Scripting__NetworkBehaviour-NewNetworkBehaviour.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/14-Scripting__NetworkBehaviour-NewNetworkBehaviour.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/15-Scripting__UI Toolkit Custom Editor-NewUIToolkitEditor.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/15-Scripting__UI Toolkit Custom Editor-NewUIToolkitEditor.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/15-Scripting__UI Toolkit Custom Editor-NewUIToolkitEditor.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/15-Scripting__UI Toolkit Custom Editor-NewUIToolkitEditor.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/16-Scripting__UI Toolkit Editor Window-NewUIToolkitWindow.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/16-Scripting__UI Toolkit Editor Window-NewUIToolkitWindow.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/16-Scripting__UI Toolkit Editor Window-NewUIToolkitWindow.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/16-Scripting__UI Toolkit Editor Window-NewUIToolkitWindow.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/17-Scripting__UI Toolkit Property Drawer-NewUIToolkitDrawer.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/17-Scripting__UI Toolkit Property Drawer-NewUIToolkitDrawer.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/17-Scripting__UI Toolkit Property Drawer-NewUIToolkitDrawer.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/17-Scripting__UI Toolkit Property Drawer-NewUIToolkitDrawer.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/18-Scripting__Awaitable Operation-NewAwaitableOperation.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/18-Scripting__Awaitable Operation-NewAwaitableOperation.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/18-Scripting__Awaitable Operation-NewAwaitableOperation.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/18-Scripting__Awaitable Operation-NewAwaitableOperation.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/19-Scripting__CLI Command-NewCliCommand.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/19-Scripting__CLI Command-NewCliCommand.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/19-Scripting__CLI Command-NewCliCommand.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/19-Scripting__CLI Command-NewCliCommand.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/6-Scripting__Custom Editor-NewCustomEditor.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/6-Scripting__Custom Editor-NewCustomEditor.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/6-Scripting__Custom Editor-NewCustomEditor.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/6-Scripting__Custom Editor-NewCustomEditor.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/7-Scripting__Editor Window-NewEditorWindow.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/7-Scripting__Editor Window-NewEditorWindow.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/7-Scripting__Editor Window-NewEditorWindow.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/7-Scripting__Editor Window-NewEditorWindow.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/8-Scripting__Property Drawer-NewPropertyDrawer.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/8-Scripting__Property Drawer-NewPropertyDrawer.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/8-Scripting__Property Drawer-NewPropertyDrawer.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/8-Scripting__Property Drawer-NewPropertyDrawer.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/9-Scripting__Unit Test EditMode-NewEditModeTest.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/9-Scripting__Unit Test EditMode-NewEditModeTest.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/9-Scripting__Unit Test EditMode-NewEditModeTest.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/9-Scripting__Unit Test EditMode-NewEditModeTest.cs.txt.meta"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/ReferenceOnly/13-Scripting__State-NewState.cs.txt",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/ReferenceOnly/13-Scripting__State-NewState.cs.txt"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/OptionalScriptTemplates/ReferenceOnly/13-Scripting__State-NewState.cs.txt.meta",
+          "target": "ScriptTemplates/unity-6000/OptionalScriptTemplates/ReferenceOnly/13-Scripting__State-NewState.cs.txt.meta"
+        }
+      ]
+    }
+  }
+}
