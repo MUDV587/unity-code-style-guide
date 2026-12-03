@@ -1,0 +1,78 @@
+---
+name: unity-project-review
+description: "Audit and review Unity projects for correctness, performance, architecture, testing, and version-sensitive risks. Use when asked to review a Unity project, audit code/assets/settings, find bugs/risks before release, or perform a structured health check. Routes to on-demand review lenses; does not implement unrelated features."
+---
+
+# Unity Project Review
+
+Structured, evidence-based Unity project review. This skill is read-only by default: report findings and recommendations, and make changes only after the user explicitly confirms a concrete change list.
+
+## 1. Identify the target project and version
+
+- Locate the Unity project root by finding ProjectSettings/ProjectVersion.txt.
+- Do not assume the current working directory is the Unity project root. If ambiguous, ask the user.
+- Read m_EditorVersion and map 2022.x -> unity-2022, 6000.x -> unity-6000.
+- Optional helper: python3 scripts/detect-unity-version.py --project /path/to/UnityProject
+- Do not guess the version. If unsupported or unknown, report it and mark version-sensitive checks as Not verified.
+
+## 2. Load references on demand
+
+Always load:
+
+- `references/common/UnityRules.md` - shared Unity safety rules.
+- `references/<profile>/lenses/ProjectReview.md` - review router, evidence standard, and review/confirm workflow for the detected profile (`unity-2022` or `unity-6000`).
+
+Load shared lenses from `references/lenses/`. For lenses that have a version-specific override, load `references/<profile>/lenses/<Lens>.md` instead of the shared file when it exists.
+{{VERSION_OVERRIDES}}
+Then load only lenses relevant to the selected scope:
+
+| Lens | Use when |
+|---|---|
+| UnityScenesAndLifecycleInstructions.md | scenes, MonoBehaviours, async/coroutines, play mode lifecycle |
+| UnityAssetsAndMemoryInstructions.md | assets, loading/release, Addressables, memory/leaks |
+| UnityPerformanceOptimizationInstructions.md | hot paths, allocations, CPU/GPU/frame-time risks |
+| UnityRenderingInstructions.md | URP/HDRP/Built-in rendering, cameras, shaders, Render Graph |
+| UnityPhysicsInstructions.md / UnityPhysics2DInstructions.md | physics, collisions, queries, Rigidbody/Collider behavior |
+| UnityInputSystemInstructions.md | Input System actions/maps/devices/UI input |
+| UnityUGUIInstructions.md / UnityUIToolkitInstructions.md | UI behavior, layout, event handling, bindings |
+| UnityAnimationInstructions.md | Animator, Timeline, Playables, animation state |
+| UnityAudioInstructions.md | AudioSource/Mixer/import/playback/spatial audio |
+| UnityNavigationInstructions.md | NavMesh/agents/pathfinding |
+| UnityNetworkingInstructions.md | Netcode/RPCs/authority/sync/prediction |
+| UnityPersistenceInstructions.md | save/load/serialization/config persistence |
+| UnityTestingInstructions.md | tests, coverage gaps, determinism, EditMode/PlayMode |
+| UnityEditorToolingInstructions.md | editor scripts, inspectors, asset import/tools |
+| UnityAssemblyDefinitionsInstructions.md | asmdefs, dependencies, compile boundaries |
+| UnityDesignPatternsInstructions.md | architecture patterns, coupling, maintainability risks |
+| UnityEntitiesInstructions.md | DOTS/ECS/Burst/Jobs/Entities |
+| UnityLocalizationAccessibilityInstructions.md | localization, fonts, UI accessibility |
+| UnityTerrainInstructions.md | Terrain, TerrainData, brushes, streaming |
+| UnityCamerasCinematicsInstructions.md | Camera, Cinemachine, Timeline/cutscenes |
+| UnityDebuggingInstructions.md | reported defect diagnosis / repro / log-driven investigation |
+
+Do not preload all lenses. Pick the smallest set that covers the request.
+
+## 3. Review workflow
+
+1. **Scope**: confirm what to review (whole project, subsystem, PR/change, or specific bug).
+2. **Detect**: identify Unity version, packages, render pipeline, and relevant systems. Use scripts/detect_lenses.py when helpful.
+3. **Audit**: inspect evidence from files, settings, assets, and logs. Use uloop/Unity CLI for compile, console, tests, or runtime checks when available.
+4. **Report**: separate confirmed defects, risks, convention drift, and proposals. Include file paths, evidence, impact, and version sensitivity.
+5. **Recommend**: provide numbered recommendations with concrete fix scope and risk. Do not change files before explicit user confirmation.
+
+## 4. Boundaries
+
+- Primary job: **review/audit**. Do not silently expand into feature implementation.
+- Respect project conventions and the selected Unity version/profile.
+- Do not guess API availability; verify against installed packages/docs.
+- If a check cannot be performed (no Editor/device/test runner), report it as Not verified.
+
+## 5. Reporting
+
+Report:
+
+- Target project and detected m_EditorVersion / profile.
+- Scope reviewed and lenses loaded.
+- Confirmed findings (severity, evidence, file paths).
+- Recommendations and unselected proposals.
+- Validation performed and Not verified items.

@@ -1,0 +1,70 @@
+---
+name: unity-project-setup
+description: "Set up, configure, and install foundational Unity project resources and settings. Use when initializing a Unity project, configuring ProjectSettings, version control, folders, packages, build/CI/testing setup, or installing script templates/presets/scene templates. Routes to on-demand setup guides; does not replace code-style or project-audit skills."
+---
+
+# Unity Project Setup
+
+Guided Unity project setup and configuration. This skill is **audit/recommend/confirm-first**: inspect current state, recommend changes, and apply only what the user explicitly confirms.
+
+## 1. Identify the target project and version
+
+- Locate the Unity project root by finding ProjectSettings/ProjectVersion.txt.
+- Do not assume the current working directory is the Unity project root. If ambiguous, ask the user.
+- Read m_EditorVersion and map 2022.x -> unity-2022, 6000.x -> unity-6000.
+- Optional helper: python3 scripts/detect-unity-version.py --project /path/to/UnityProject
+- Do not guess the version. If unsupported or unknown, report it and mark version-sensitive steps as Not verified.
+
+## 2. Load references on demand
+
+Always load:
+
+- `references/common/UnityRules.md` - shared Unity safety rules.
+- `references/<profile>/common/UnityTechStack.md` - baseline stack/profile notes for the detected version.
+- `references/<profile>/SetupInstructions.md` - coordinator workflow and review/confirm contract.
+- `references/InstallResources.md` / `references/installation.json` - resource installation protocol and manifest.
+
+Load shared guides from `references/setup/`. For guides that have a version-specific override, load `references/<profile>/setup/<Guide>.md` instead of the shared file when it exists.
+{{VERSION_OVERRIDES}}
+Load only the guides relevant to the user's request:
+
+| Guide | Use when |
+|---|---|
+| SetupFolders.md / ReviewFolders.md | creating or reorganizing project folder structure |
+| ProjectSettings.md | ProjectSettings, quality, physics, input, player defaults |
+| SetupVersionControl.md | .gitignore, .gitattributes, LFS, UnityYAMLMerge/smart merge |
+| InstallPackages.md | UPM packages, scoped registries, dependency/install decisions |
+| SetupScriptTemplates.md | installing ScriptTemplates for Unity 2022/6000 |
+| SetupPresets.md | import Presets and Preset Manager defaults |
+| SetupSceneTemplates.md | scene templates/bootstrap scenes |
+| TestingInstructions.md | EditMode/PlayMode test assembly setup and baseline tests |
+| SetupCI.md | CI workflow, test/build automation, cache, license/secrets |
+| DesktopBuilds.md / MobileBuilds.md | build profiles, player settings, platform packaging |
+| SetupEnforcement.md | style enforcement, analyzers, format/lint hooks |
+
+Do not preload all setup guides. Pick the smallest set that covers the request.
+
+## 3. Setup workflow
+
+1. **Audit**: inspect current project state, existing settings, packages, and assets. Do not modify.
+2. **Recommend**: propose numbered, scoped changes with risk/default and why. Include "no change needed" where applicable.
+3. **Choose**: user picks IDs / all recommended / none. Unpicked items remain proposals.
+4. **Confirm**: present exact files/settings/commands for picked items; get explicit confirmation before applying.
+5. **Apply & verify**: apply confirmed items only, preserve .meta/GUIDs, use Unity-safe asset operations, and verify.
+
+## 4. Boundaries
+
+- Primary job: **project setup/configuration/install**. Do not drift into feature development or full codebase audit.
+- For coding conventions, use unity-code-style-guide. For health/risk audits, use unity-project-review.
+- Companion assets (EditorConfig, ScriptTemplates, Presets, SceneTemplates, VCS templates) are installed intentionally; review diffs before committing.
+- Never overwrite unrelated project customizations without confirmation.
+
+## 5. Reporting
+
+Report:
+
+- Target project and detected m_EditorVersion / profile.
+- Guides loaded and scope.
+- Recommendations selected/applied/skipped.
+- Files/settings changed and verification results.
+- Not verified items and follow-up risks.

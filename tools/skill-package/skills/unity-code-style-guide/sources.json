@@ -1,0 +1,43 @@
+{
+  "common": {
+    "ref": "origin/Unity6000",
+    "sources": [
+      {
+        "source": "AgentsInstructions/UnityProjectRules/UnityRules.md",
+        "target": "references/common/UnityRules.md"
+      }
+    ]
+  },
+  "profiles": {
+    "unity-2022": {
+      "ref": "origin/Unity2022",
+      "sources": [
+        {
+          "source": "AgentsInstructions/CodeStyleGuide/UnityStyleGuide.md",
+          "target": "references/unity-2022/UnityStyleGuide.md"
+        },
+        {
+          "source": "AgentsInstructions/UnityTechStack/UnityTechStack.md",
+          "target": "references/unity-2022/UnityTechStack.md"
+        }
+      ]
+    },
+    "unity-6000": {
+      "ref": "origin/Unity6000",
+      "sources": [
+        {
+          "source": "AgentsInstructions/CodeStyleGuide/UnityStyleGuide.md",
+          "target": "references/unity-6000/UnityStyleGuide.md"
+        },
+        {
+          "source": "AgentsInstructions/UnityTechStack/UnityTechStack.md",
+          "target": "references/unity-6000/UnityTechStack.md"
+        }
+      ]
+    }
+  },
+  "skill": {
+    "name": "unity-code-style-guide",
+    "packageRoot": "Assets/Editor/UnityCodeStyleGuide/Skill"
+  }
+}

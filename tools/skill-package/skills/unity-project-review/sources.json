@@ -1,0 +1,139 @@
+{
+  "common": {
+    "ref": "origin/Unity6000",
+    "sources": [
+      {
+        "source": "AgentsInstructions/UnityProjectRules/UnityRules.md",
+        "target": "references/common/UnityRules.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityAnimationInstructions.md",
+        "target": "references/lenses/UnityAnimationInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityAssemblyDefinitionsInstructions.md",
+        "target": "references/lenses/UnityAssemblyDefinitionsInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityAssetsAndMemoryInstructions.md",
+        "target": "references/lenses/UnityAssetsAndMemoryInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityAudioInstructions.md",
+        "target": "references/lenses/UnityAudioInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityCamerasCinematicsInstructions.md",
+        "target": "references/lenses/UnityCamerasCinematicsInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityDebuggingInstructions.md",
+        "target": "references/lenses/UnityDebuggingInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityDesignPatternsInstructions.md",
+        "target": "references/lenses/UnityDesignPatternsInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityEditorToolingInstructions.md",
+        "target": "references/lenses/UnityEditorToolingInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityEntitiesInstructions.md",
+        "target": "references/lenses/UnityEntitiesInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityInputSystemInstructions.md",
+        "target": "references/lenses/UnityInputSystemInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityLocalizationAccessibilityInstructions.md",
+        "target": "references/lenses/UnityLocalizationAccessibilityInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityNavigationInstructions.md",
+        "target": "references/lenses/UnityNavigationInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityNetworkingInstructions.md",
+        "target": "references/lenses/UnityNetworkingInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityPerformanceOptimizationInstructions.md",
+        "target": "references/lenses/UnityPerformanceOptimizationInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityPersistenceInstructions.md",
+        "target": "references/lenses/UnityPersistenceInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityPhysics2DInstructions.md",
+        "target": "references/lenses/UnityPhysics2DInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityPhysicsInstructions.md",
+        "target": "references/lenses/UnityPhysicsInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityRenderingInstructions.md",
+        "target": "references/lenses/UnityRenderingInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityTerrainInstructions.md",
+        "target": "references/lenses/UnityTerrainInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityUGUIInstructions.md",
+        "target": "references/lenses/UnityUGUIInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/UnityUIToolkitInstructions.md",
+        "target": "references/lenses/UnityUIToolkitInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/ProjectAuditGuides/Tools~/detect_lenses.py",
+        "target": "scripts/detect_lenses.py"
+      }
+    ]
+  },
+  "profiles": {
+    "unity-2022": {
+      "ref": "origin/Unity2022",
+      "sources": [
+        {
+          "source": "AuditInstructions/ProjectAuditGuides/ProjectReview.md",
+          "target": "references/unity-2022/lenses/ProjectReview.md"
+        },
+        {
+          "source": "AuditInstructions/ProjectAuditGuides/UnityScenesAndLifecycleInstructions.md",
+          "target": "references/unity-2022/lenses/UnityScenesAndLifecycleInstructions.md"
+        },
+        {
+          "source": "AuditInstructions/ProjectAuditGuides/UnityTestingInstructions.md",
+          "target": "references/unity-2022/lenses/UnityTestingInstructions.md"
+        }
+      ]
+    },
+    "unity-6000": {
+      "ref": "origin/Unity6000",
+      "sources": [
+        {
+          "source": "AuditInstructions/ProjectAuditGuides/ProjectReview.md",
+          "target": "references/unity-6000/lenses/ProjectReview.md"
+        },
+        {
+          "source": "AuditInstructions/ProjectAuditGuides/UnityScenesAndLifecycleInstructions.md",
+          "target": "references/unity-6000/lenses/UnityScenesAndLifecycleInstructions.md"
+        },
+        {
+          "source": "AuditInstructions/ProjectAuditGuides/UnityTestingInstructions.md",
+          "target": "references/unity-6000/lenses/UnityTestingInstructions.md"
+        }
+      ]
+    }
+  },
+  "skill": {
+    "name": "unity-project-review",
+    "packageRoot": "Assets/Editor/UnityProjectReview/Skill"
+  }
+}

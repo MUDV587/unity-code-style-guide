@@ -1,0 +1,143 @@
+{
+  "common": {
+    "ref": "origin/Unity6000",
+    "sources": [
+      {
+        "source": "AgentsInstructions/UnityProjectRules/UnityRules.md",
+        "target": "references/common/UnityRules.md"
+      },
+      {
+        "source": "AuditInstructions/SetupInstructions/InstallResources.md",
+        "target": "references/InstallResources.md"
+      },
+      {
+        "source": "AuditInstructions/SetupInstructions/installation.json",
+        "target": "references/installation.json"
+      },
+      {
+        "source": "AuditInstructions/FolderStructure/ReviewFolders.md",
+        "target": "references/setup/ReviewFolders.md"
+      },
+      {
+        "source": "AuditInstructions/Testing/TestingInstructions.md",
+        "target": "references/setup/TestingInstructions.md"
+      },
+      {
+        "source": "AuditInstructions/CodeEnforcement/SetupEnforcement.md",
+        "target": "references/setup/SetupEnforcement.md"
+      }
+    ]
+  },
+  "profiles": {
+    "unity-2022": {
+      "ref": "origin/Unity2022",
+      "sources": [
+        {
+          "source": "AgentsInstructions/UnityTechStack/UnityTechStack.md",
+          "target": "references/unity-2022/common/UnityTechStack.md"
+        },
+        {
+          "source": "AuditInstructions/SetupInstructions/README.md",
+          "target": "references/unity-2022/SetupInstructions.md"
+        },
+        {
+          "source": "AuditInstructions/FolderStructure/SetupFolders.md",
+          "target": "references/unity-2022/setup/SetupFolders.md"
+        },
+        {
+          "source": "AuditInstructions/ProjectSettings/ProjectSettings.md",
+          "target": "references/unity-2022/setup/ProjectSettings.md"
+        },
+        {
+          "source": "AuditInstructions/VersionControl/SetupVersionControl.md",
+          "target": "references/unity-2022/setup/SetupVersionControl.md"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/SetupScriptTemplates.md",
+          "target": "references/unity-2022/setup/SetupScriptTemplates.md"
+        },
+        {
+          "source": "AuditInstructions/Presets/SetupPresets.md",
+          "target": "references/unity-2022/setup/SetupPresets.md"
+        },
+        {
+          "source": "AuditInstructions/SceneTemplates/SetupSceneTemplates.md",
+          "target": "references/unity-2022/setup/SetupSceneTemplates.md"
+        },
+        {
+          "source": "AuditInstructions/ContinuousIntegration/SetupCI.md",
+          "target": "references/unity-2022/setup/SetupCI.md"
+        },
+        {
+          "source": "AuditInstructions/PackageInstaller/InstallPackages.md",
+          "target": "references/unity-2022/setup/InstallPackages.md"
+        },
+        {
+          "source": "AuditInstructions/BuildSettings/DesktopBuilds.md",
+          "target": "references/unity-2022/setup/DesktopBuilds.md"
+        },
+        {
+          "source": "AuditInstructions/BuildSettings/MobileBuilds.md",
+          "target": "references/unity-2022/setup/MobileBuilds.md"
+        }
+      ]
+    },
+    "unity-6000": {
+      "ref": "origin/Unity6000",
+      "sources": [
+        {
+          "source": "AgentsInstructions/UnityTechStack/UnityTechStack.md",
+          "target": "references/unity-6000/common/UnityTechStack.md"
+        },
+        {
+          "source": "AuditInstructions/SetupInstructions/README.md",
+          "target": "references/unity-6000/SetupInstructions.md"
+        },
+        {
+          "source": "AuditInstructions/FolderStructure/SetupFolders.md",
+          "target": "references/unity-6000/setup/SetupFolders.md"
+        },
+        {
+          "source": "AuditInstructions/ProjectSettings/ProjectSettings.md",
+          "target": "references/unity-6000/setup/ProjectSettings.md"
+        },
+        {
+          "source": "AuditInstructions/VersionControl/SetupVersionControl.md",
+          "target": "references/unity-6000/setup/SetupVersionControl.md"
+        },
+        {
+          "source": "AuditInstructions/ScriptTemplates/SetupScriptTemplates.md",
+          "target": "references/unity-6000/setup/SetupScriptTemplates.md"
+        },
+        {
+          "source": "AuditInstructions/Presets/SetupPresets.md",
+          "target": "references/unity-6000/setup/SetupPresets.md"
+        },
+        {
+          "source": "AuditInstructions/SceneTemplates/SetupSceneTemplates.md",
+          "target": "references/unity-6000/setup/SetupSceneTemplates.md"
+        },
+        {
+          "source": "AuditInstructions/ContinuousIntegration/SetupCI.md",
+          "target": "references/unity-6000/setup/SetupCI.md"
+        },
+        {
+          "source": "AuditInstructions/PackageInstaller/InstallPackages.md",
+          "target": "references/unity-6000/setup/InstallPackages.md"
+        },
+        {
+          "source": "AuditInstructions/BuildSettings/DesktopBuilds.md",
+          "target": "references/unity-6000/setup/DesktopBuilds.md"
+        },
+        {
+          "source": "AuditInstructions/BuildSettings/MobileBuilds.md",
+          "target": "references/unity-6000/setup/MobileBuilds.md"
+        }
+      ]
+    }
+  },
+  "skill": {
+    "name": "unity-project-setup",
+    "packageRoot": "Assets/Editor/UnityProjectSetup/Skill"
+  }
+}
