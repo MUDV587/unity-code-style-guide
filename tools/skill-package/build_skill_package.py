@@ -220,7 +220,7 @@ def main() -> int:
     if args.ref_2022:
         ref_overrides["unity-2022"] = args.ref_2022
     if args.ref_6000:
-        ref_overrides["unity-6"] = args.ref_6000
+        ref_overrides["unity-6000"] = args.ref_6000
 
     try:
         summary = build_skill_package(

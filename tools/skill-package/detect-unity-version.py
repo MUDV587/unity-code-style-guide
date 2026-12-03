@@ -32,7 +32,7 @@ def detect_unity_version(project_root: Path):
     if major == 2022:
         profile = "unity-2022"
     elif major == 6000:
-        profile = "unity-6"
+        profile = "unity-6000"
     else:
         profile = None
 

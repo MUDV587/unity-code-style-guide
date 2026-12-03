@@ -70,6 +70,6 @@ jobs:
             4. Unity will generate `.meta` files for imported assets on first import; commit them as appropriate for your project.
 
             ## Notes
-            - Supports Unity 2022.x (`unity-2022`) and Unity 6 / 6000.x (`unity-6`).
+            - Supports Unity 2022.x (`unity-2022`) and Unity 6 / 6000.x (`unity-6000`).
             - The skill routes by `ProjectSettings/ProjectVersion.txt` in the target Unity project.
             - This package contains generated references from the `Unity2022` and `Unity6000` style lines.

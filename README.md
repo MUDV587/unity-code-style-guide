@@ -3,7 +3,7 @@
 This branch builds a distributable **uloop Custom Skill** package from the two canonical style lines in this repository:
 
 - `Unity2022` -> `references/unity-2022/`
-- `Unity6000` -> `references/unity-6/`
+- `Unity6000` -> `references/unity-6000/`
 
 The `skill-package` branch contains **build tooling only**. Do not copy normative style rules here; update them in `Unity2022` / `Unity6000`, then rebuild/release the skill package.
 
@@ -19,7 +19,7 @@ Assets/
             ├── SKILL.md
             ├── references/
             │   ├── unity-2022/
-            │   └── unity-6/
+            │   └── unity-6000/
             └── scripts/
                 └── detect-unity-version.py
 ```
@@ -81,7 +81,7 @@ uloop skills install --agents
 
 ## Phase 1 scope
 
-- One skill, two version profiles: `unity-2022` and `unity-6`.
+- One skill, two version profiles: `unity-2022` and `unity-6000`.
 - Routing based on `ProjectSettings/ProjectVersion.txt` (`m_EditorVersion`).
 - No normative style duplication in `SKILL.md`; rules live in generated references.
 - `common/` extraction is deferred to a later phase after actual diff review.

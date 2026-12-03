@@ -8,7 +8,7 @@ description: "Unity C# development standards for Unity 2022 and Unity 6. Automat
 This skill provides version-aware Unity C# coding guidance. It supports:
 
 - Unity 2022.x (`unity-2022`)
-- Unity 6 / 6000.x (`unity-6`)
+- Unity 6 / 6000.x (`unity-6000`)
 
 ## 1. Identify the target project
 
@@ -26,7 +26,7 @@ Read `ProjectSettings/ProjectVersion.txt` and extract `m_EditorVersion`.
 | Editor version | Profile |
 |---|---|
 | 2022.x | `unity-2022` |
-| 6000.x | `unity-6` |
+| 6000.x | `unity-6000` |
 
 Optional helper:
 
@@ -46,7 +46,7 @@ Rules:
 Load only documents relevant to the current task. Never mix version-specific profiles.
 
 - Unity 2022.x: read files under `references/unity-2022/`.
-- Unity 6 (6000.x): read files under `references/unity-6/`.
+- Unity 6 (6000.x): read files under `references/unity-6000/`.
 
 Current Phase 1 reference files:
 
@@ -99,7 +99,7 @@ Report what was validated and what was not.
 When done, report:
 
 - Target project and detected `m_EditorVersion`.
-- Selected profile (`unity-2022` or `unity-6`).
+- Selected profile (`unity-2022` or `unity-6000`).
 - References loaded.
 - Main conventions applied.
 - Validation performed.

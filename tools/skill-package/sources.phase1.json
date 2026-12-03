@@ -13,16 +13,16 @@
         }
       ]
     },
-    "unity-6": {
+    "unity-6000": {
       "ref": "origin/Unity6000",
       "sources": [
         {
           "source": "AgentsInstructions/CodeStyleGuide/UnityStyleGuide.md",
-          "target": "references/unity-6/UnityStyleGuide.md"
+          "target": "references/unity-6000/UnityStyleGuide.md"
         },
         {
           "source": "AgentsInstructions/UnityTechStack/UnityTechStack.md",
-          "target": "references/unity-6/UnityTechStack.md"
+          "target": "references/unity-6000/UnityTechStack.md"
         }
       ]
     }
