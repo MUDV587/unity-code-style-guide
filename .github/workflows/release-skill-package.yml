@@ -84,6 +84,7 @@ jobs:
             - Copy `EditorConfig/.editorconfig` to your project root (merge with existing `.editorconfig` if needed).
             - Copy selected files from `Presets/` into your project preset location (keep `.meta` files).
             - Copy `VersionControl/Unity.gitignore` / `Unity.gitattributes` to your project root (merge as needed).
+            - Copy selected `SceneTemplates/` contents into your project, keeping `.meta` files and dependencies together.
             - Copy templates from `ScriptTemplates/unity-2022/` or `ScriptTemplates/unity-6000/` into `Assets/ScriptTemplates/`.
 
             ## Notes

@@ -107,6 +107,7 @@ Contents:
 - `EditorConfig/.editorconfig`
 - `Presets/` (shared `.preset` + `.meta`)
 - `VersionControl/Unity.gitignore`, `VersionControl/Unity.gitattributes`
+- `SceneTemplates/` (scene templates + dependencies + `.meta`)
 - `ScriptTemplates/unity-2022/` (Unity 2022.3 templates)
 - `ScriptTemplates/unity-6000/` (Unity 6 templates)
 

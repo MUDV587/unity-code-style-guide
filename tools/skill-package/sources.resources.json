@@ -117,6 +117,214 @@
       {
         "source": "AuditInstructions/VersionControl/Unity.gitattributes",
         "target": "VersionControl/Unity.gitattributes"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/AssetLookDev.meta",
+        "target": "SceneTemplates/AssetLookDev.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/AssetLookDev/AssetLookDev.scenetemplate",
+        "target": "SceneTemplates/AssetLookDev/AssetLookDev.scenetemplate"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/AssetLookDev/AssetLookDev.scenetemplate.meta",
+        "target": "SceneTemplates/AssetLookDev/AssetLookDev.scenetemplate.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/AssetLookDev/AssetLookDev.unity",
+        "target": "SceneTemplates/AssetLookDev/AssetLookDev.unity"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/AssetLookDev/AssetLookDev.unity.meta",
+        "target": "SceneTemplates/AssetLookDev/AssetLookDev.unity.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/AssetLookDev/NeutralVolume.asset",
+        "target": "SceneTemplates/AssetLookDev/NeutralVolume.asset"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/AssetLookDev/NeutralVolume.asset.meta",
+        "target": "SceneTemplates/AssetLookDev/NeutralVolume.asset.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/AssetLookDev/Preview.png",
+        "target": "SceneTemplates/AssetLookDev/Preview.png"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/AssetLookDev/Preview.png.meta",
+        "target": "SceneTemplates/AssetLookDev/Preview.png.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/SceneTemplates.Runtime.asmdef",
+        "target": "SceneTemplates/SceneTemplates.Runtime.asmdef"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/SceneTemplates.Runtime.asmdef.meta",
+        "target": "SceneTemplates/SceneTemplates.Runtime.asmdef.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared.meta",
+        "target": "SceneTemplates/Shared.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Camera.meta",
+        "target": "SceneTemplates/Shared/Camera.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Camera/StrategyCameraActions.inputactions",
+        "target": "SceneTemplates/Shared/Camera/StrategyCameraActions.inputactions"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Camera/StrategyCameraActions.inputactions.meta",
+        "target": "SceneTemplates/Shared/Camera/StrategyCameraActions.inputactions.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Camera/StrategyCameraController.cs",
+        "target": "SceneTemplates/Shared/Camera/StrategyCameraController.cs"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Camera/StrategyCameraController.cs.meta",
+        "target": "SceneTemplates/Shared/Camera/StrategyCameraController.cs.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Camera/StrategyCameraRig.prefab",
+        "target": "SceneTemplates/Shared/Camera/StrategyCameraRig.prefab"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Camera/StrategyCameraRig.prefab.meta",
+        "target": "SceneTemplates/Shared/Camera/StrategyCameraRig.prefab.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Materials.meta",
+        "target": "SceneTemplates/Shared/Materials.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Materials/Accent.mat",
+        "target": "SceneTemplates/Shared/Materials/Accent.mat"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Materials/Accent.mat.meta",
+        "target": "SceneTemplates/Shared/Materials/Accent.mat.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Materials/Ground.mat",
+        "target": "SceneTemplates/Shared/Materials/Ground.mat"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Materials/Ground.mat.meta",
+        "target": "SceneTemplates/Shared/Materials/Ground.mat.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Materials/Stone.mat",
+        "target": "SceneTemplates/Shared/Materials/Stone.mat"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/Shared/Materials/Stone.mat.meta",
+        "target": "SceneTemplates/Shared/Materials/Stone.mat.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/StrategySandbox.meta",
+        "target": "SceneTemplates/StrategySandbox.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/StrategySandbox/NeutralVolume.asset",
+        "target": "SceneTemplates/StrategySandbox/NeutralVolume.asset"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/StrategySandbox/NeutralVolume.asset.meta",
+        "target": "SceneTemplates/StrategySandbox/NeutralVolume.asset.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/StrategySandbox/Preview.png",
+        "target": "SceneTemplates/StrategySandbox/Preview.png"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/StrategySandbox/Preview.png.meta",
+        "target": "SceneTemplates/StrategySandbox/Preview.png.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/StrategySandbox/StrategySandbox.scenetemplate",
+        "target": "SceneTemplates/StrategySandbox/StrategySandbox.scenetemplate"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/StrategySandbox/StrategySandbox.scenetemplate.meta",
+        "target": "SceneTemplates/StrategySandbox/StrategySandbox.scenetemplate.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/StrategySandbox/StrategySandbox.unity",
+        "target": "SceneTemplates/StrategySandbox/StrategySandbox.unity"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/StrategySandbox/StrategySandbox.unity.meta",
+        "target": "SceneTemplates/StrategySandbox/StrategySandbox.unity.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview.meta",
+        "target": "SceneTemplates/UIPreview.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/Preview.png",
+        "target": "SceneTemplates/UIPreview/Preview.png"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/Preview.png.meta",
+        "target": "SceneTemplates/UIPreview/Preview.png.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/PreviewPanelSettings.asset",
+        "target": "SceneTemplates/UIPreview/PreviewPanelSettings.asset"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/PreviewPanelSettings.asset.meta",
+        "target": "SceneTemplates/UIPreview/PreviewPanelSettings.asset.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/PreviewScreen.cs",
+        "target": "SceneTemplates/UIPreview/PreviewScreen.cs"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/PreviewScreen.cs.meta",
+        "target": "SceneTemplates/UIPreview/PreviewScreen.cs.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/PreviewScreen.uss",
+        "target": "SceneTemplates/UIPreview/PreviewScreen.uss"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/PreviewScreen.uss.meta",
+        "target": "SceneTemplates/UIPreview/PreviewScreen.uss.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/PreviewScreen.uxml",
+        "target": "SceneTemplates/UIPreview/PreviewScreen.uxml"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/PreviewScreen.uxml.meta",
+        "target": "SceneTemplates/UIPreview/PreviewScreen.uxml.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/PreviewTheme.tss",
+        "target": "SceneTemplates/UIPreview/PreviewTheme.tss"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/PreviewTheme.tss.meta",
+        "target": "SceneTemplates/UIPreview/PreviewTheme.tss.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/UIPreview.scenetemplate",
+        "target": "SceneTemplates/UIPreview/UIPreview.scenetemplate"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/UIPreview.scenetemplate.meta",
+        "target": "SceneTemplates/UIPreview/UIPreview.scenetemplate.meta"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/UIPreview.unity",
+        "target": "SceneTemplates/UIPreview/UIPreview.unity"
+      },
+      {
+        "source": "AuditInstructions/SceneTemplates/UIPreview/UIPreview.unity.meta",
+        "target": "SceneTemplates/UIPreview/UIPreview.unity.meta"
       }
     ]
   },
