@@ -32,6 +32,11 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+# Git emits UTF-8; Windows PowerShell 5.1 would otherwise decode native output
+# with the system ANSI codepage, mangling non-ASCII paths (e.g. uloop技能化).
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
 function Invoke-Git {
     param([Parameter(ValueFromRemainingArguments = $true)][string[]]$GitArgs)
     git @GitArgs
