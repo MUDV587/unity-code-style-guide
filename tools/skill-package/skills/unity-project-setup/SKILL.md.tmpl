@@ -11,7 +11,7 @@ Guided Unity project setup and configuration. This skill is **audit/recommend/co
 
 - Locate the Unity project root by finding ProjectSettings/ProjectVersion.txt.
 - Do not assume the current working directory is the Unity project root. If ambiguous, ask the user.
-- Read m_EditorVersion and map 2022.x -> unity-2022, 6000.x -> unity-6000.
+- Read m_EditorVersion and map Unity 2022.3 LTS (2022.3.x) -> unity-2022, Unity 6 / 6000.x -> unity-6000.
 - Optional helper: python3 scripts/detect-unity-version.py --project /path/to/UnityProject
 - Do not guess the version. If unsupported or unknown, report it and mark version-sensitive steps as Not verified.
 
@@ -24,7 +24,7 @@ Always load:
 - `references/<profile>/SetupInstructions.md` - coordinator workflow and review/confirm contract.
 - `references/InstallResources.md` / `references/installation.json` - resource installation protocol and manifest.
 
-Load shared guides from `references/setup/`. For guides that have a version-specific override, load `references/<profile>/setup/<Guide>.md` instead of the shared file when it exists.
+Load shared guides from `references/setup/`. Load version-specific guides from `references/<profile>/setup/<Guide>.md`; when a guide exists in both locations, prefer `references/<profile>/setup/<Guide>.md`.
 {{VERSION_OVERRIDES}}
 Load only the guides relevant to the user's request:
 
@@ -34,7 +34,7 @@ Load only the guides relevant to the user's request:
 | ProjectSettings.md | ProjectSettings, quality, physics, input, player defaults |
 | SetupVersionControl.md | .gitignore, .gitattributes, LFS, UnityYAMLMerge/smart merge |
 | InstallPackages.md | UPM packages, scoped registries, dependency/install decisions |
-| SetupScriptTemplates.md | installing ScriptTemplates for Unity 2022/6000 |
+| SetupScriptTemplates.md | installing ScriptTemplates for Unity 2022.3 LTS / Unity 6 |
 | SetupPresets.md | import Presets and Preset Manager defaults |
 | SetupSceneTemplates.md | scene templates/bootstrap scenes |
 | TestingInstructions.md | EditMode/PlayMode test assembly setup and baseline tests |
@@ -50,7 +50,7 @@ Do not preload all setup guides. Pick the smallest set that covers the request.
 2. **Recommend**: propose numbered, scoped changes with risk/default and why. Include "no change needed" where applicable.
 3. **Choose**: user picks IDs / all recommended / none. Unpicked items remain proposals.
 4. **Confirm**: present exact files/settings/commands for picked items; get explicit confirmation before applying.
-5. **Apply & verify**: apply confirmed items only, preserve .meta/GUIDs, use Unity-safe asset operations, and verify.
+5. **Apply & verify**: apply confirmed items only, preserve .meta/GUIDs, use Unity-safe asset operations, and verify. Live Unity checks written as `unity ...` require the Unity CLI; this package itself is installed with `uloop skills install`.
 
 ## 4. Boundaries
 

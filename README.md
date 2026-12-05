@@ -54,10 +54,10 @@ Fetch canonical branches, then build packages:
 git fetch origin Unity2022 Unity6000
 
 # Build all skill zips
-uv run python tools/skill-package/build_skill_package.py --all --tag local-test
+uv run python3 tools/skill-package/build_skill_package.py --all --tag local-test
 
 # Build companion resources zip
-uv run python tools/skill-package/build_companion_resources.py --tag local-test
+uv run python3 tools/skill-package/build_companion_resources.py --tag local-test
 ```
 
 Outputs:
@@ -72,13 +72,13 @@ dist/unity-code-style-guide-resources-local-test.zip
 Build a single skill:
 
 ```bash
-uv run python tools/skill-package/build_skill_package.py --skill unity-project-review --tag local-test
+uv run python3 tools/skill-package/build_skill_package.py --skill unity-project-review --tag local-test
 ```
 
 Useful overrides:
 
 ```bash
-uv run python tools/skill-package/build_skill_package.py \
+uv run python3 tools/skill-package/build_skill_package.py \
   --skill unity-code-style-guide \
   --ref-common origin/Unity6000 \
   --ref-2022 origin/Unity2022 \
@@ -87,7 +87,7 @@ uv run python tools/skill-package/build_skill_package.py \
   --out dist/unity-code-style-guide-skill-skill-v0.1.0.zip
 ```
 
-## Install in a Unity project
+## How to install
 
 1. Download the desired skill zip(s) from a GitHub Release.
 2. Extract each zip into the Unity project root. Each skill installs under:
@@ -103,6 +103,8 @@ uloop skills install --agents
 ```
 
 4. Verify with `uloop skills list`.
+
+Two different CLIs are involved: **`uloop`** installs and manages these skill packages (`uloop skills ...`); **`unity`** (the Unity CLI, referenced by the canonical guides as `unity:unity-cli`) is what installed skill content suggests for live Unity checks (`unity projects verify`, `unity recompile`, `unity command`, ...) when a Unity project/Editor is available. This `skill-package` branch only packages content; it does not wrap or replace either CLI.
 
 ## Companion resources (optional)
 

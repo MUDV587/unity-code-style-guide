@@ -11,7 +11,7 @@ Structured, evidence-based Unity project review. This skill is read-only by defa
 
 - Locate the Unity project root by finding ProjectSettings/ProjectVersion.txt.
 - Do not assume the current working directory is the Unity project root. If ambiguous, ask the user.
-- Read m_EditorVersion and map 2022.x -> unity-2022, 6000.x -> unity-6000.
+- Read m_EditorVersion and map Unity 2022.3 LTS (2022.3.x) -> unity-2022, Unity 6 / 6000.x -> unity-6000.
 - Optional helper: python3 scripts/detect-unity-version.py --project /path/to/UnityProject
 - Do not guess the version. If unsupported or unknown, report it and mark version-sensitive checks as Not verified.
 
@@ -55,7 +55,7 @@ Do not preload all lenses. Pick the smallest set that covers the request.
 ## 3. Review workflow
 
 1. **Scope**: confirm what to review (whole project, subsystem, PR/change, or specific bug).
-2. **Detect**: identify Unity version, packages, render pipeline, and relevant systems. Use scripts/detect_lenses.py when helpful.
+2. **Detect**: identify Unity version, packages, render pipeline, and relevant systems. Use `python3 scripts/detect_lenses.py <project>` when helpful (`--self-test` to verify the helper). In an installed package the helper is `scripts/detect_lenses.py`; packaged `references/**/ProjectReview.md` names `Tools~/detect_lenses.py` / `python3 detect_lenses.py` for repository checkouts - use the packaged `scripts/` path instead. Live Unity checks written as `unity ...` require the Unity CLI; this package itself is installed with `uloop skills install`.
 3. **Audit**: inspect evidence from files, settings, assets, and logs. Use uloop/Unity CLI for compile, console, tests, or runtime checks when available.
 4. **Report**: separate confirmed defects, risks, convention drift, and proposals. Include file paths, evidence, impact, and version sensitivity.
 5. **Recommend**: provide numbered recommendations with concrete fix scope and risk. Do not change files before explicit user confirmation.

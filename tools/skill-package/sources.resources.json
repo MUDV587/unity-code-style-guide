@@ -3,6 +3,10 @@
     "ref": "origin/Unity6000",
     "sources": [
       {
+        "source": "LICENSE",
+        "target": "LICENSE"
+      },
+      {
         "source": "AgentsInstructions/CodeStyleGuide/EditorConfig/.editorconfig",
         "target": "EditorConfig/.editorconfig"
       },

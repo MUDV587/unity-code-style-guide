@@ -339,7 +339,7 @@ def build_skill_package(
                 target_path = skill_dir / Path(target)
                 resolved_target = target_path.resolve()
                 resolved_skill_dir = skill_dir.resolve()
-                if not str(resolved_target).startswith(str(resolved_skill_dir)):
+                if not resolved_target.is_relative_to(resolved_skill_dir):
                     raise ValueError(f"target escapes skill dir: {target}")
                 ensure_parent(target_path)
                 target_path.write_bytes(content)

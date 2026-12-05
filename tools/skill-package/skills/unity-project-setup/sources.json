@@ -3,6 +3,10 @@
     "ref": "origin/Unity6000",
     "sources": [
       {
+        "source": "LICENSE",
+        "target": "LICENSE"
+      },
+      {
         "source": "AgentsInstructions/UnityProjectRules/UnityRules.md",
         "target": "references/common/UnityRules.md"
       },

@@ -3,8 +3,28 @@
     "ref": "origin/Unity6000",
     "sources": [
       {
+        "source": "LICENSE",
+        "target": "LICENSE"
+      },
+      {
         "source": "AgentsInstructions/UnityProjectRules/UnityRules.md",
         "target": "references/common/UnityRules.md"
+      },
+      {
+        "source": "AgentsInstructions/CodeStyleGuide/Tools~/check_naming.py",
+        "target": "scripts/check_naming.py"
+      },
+      {
+        "source": "AgentsInstructions/CodeStyleGuide/EditorConfig/.editorconfig",
+        "target": "EditorConfig/.editorconfig"
+      },
+      {
+        "source": "AgentsInstructions/CodeStyleGuide/Tools~/NamingFixture/Good.cs",
+        "target": "scripts/NamingFixture/Good.cs"
+      },
+      {
+        "source": "AgentsInstructions/CodeStyleGuide/Tools~/NamingFixture/Bad.cs",
+        "target": "scripts/NamingFixture/Bad.cs"
       }
     ]
   },

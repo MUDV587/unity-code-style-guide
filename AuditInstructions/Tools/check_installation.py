@@ -3,6 +3,7 @@
 This is a repository cross-folder check, not an installer. It never writes to a user project.
 """
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -36,7 +37,10 @@ def validate_links(project):
     for page in project.rglob('*.md'):
         for target in local_links(page.read_text()):
             filename, _, anchor = unquote(target).partition('#')
-            destination = (page.parent / filename).resolve() if filename else page
+            # Normalize separators/.. lexically WITHOUT case-folding existing entries,
+            # so the case-mismatch check below can still catch Readme.md vs README.md
+            # on case-insensitive filesystems.
+            destination = Path(os.path.normpath(page.parent / filename)) if filename else page
             if not destination.is_relative_to(project):
                 errors.append(f'{page.relative_to(project)}: escapes staged project: {target}')
                 continue

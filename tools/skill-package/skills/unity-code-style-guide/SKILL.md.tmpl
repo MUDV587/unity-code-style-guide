@@ -7,7 +7,7 @@ description: "Unity C# development standards for Unity 2022 and Unity 6. Automat
 
 This skill provides version-aware Unity C# coding guidance. It supports:
 
-- Unity 2022.x (`unity-2022`)
+- Unity 2022.3 LTS (2022.3.x, `unity-2022`)
 - Unity 6 / 6000.x (`unity-6000`)
 
 ## 1. Identify the target project
@@ -25,7 +25,7 @@ Read `ProjectSettings/ProjectVersion.txt` and extract `m_EditorVersion`.
 
 | Editor version | Profile |
 |---|---|
-| 2022.x | `unity-2022` |
+| Unity 2022.3 LTS (2022.3.x) | `unity-2022` |
 | 6000.x | `unity-6000` |
 
 Optional helper:
@@ -47,14 +47,22 @@ Load only documents relevant to the current task. Never mix version-specific pro
 
 1. Load common guidance first: `references/common/`.
 2. Then load exactly one version profile:
-   - Unity 2022.x: `references/unity-2022/`
+   - Unity 2022.3 LTS: `references/unity-2022/`
    - Unity 6 (6000.x): `references/unity-6000/`
 
 Current reference files:
 
-- `common/UnityRules.md` - shared Unity project rules and silent-bug prevention guidance.
-- `<profile>/UnityStyleGuide.md` - coding and naming conventions for the selected profile.
-- `<profile>/UnityTechStack.md` - project/stack/API baseline notes for the selected profile.
+- `references/common/UnityRules.md` - shared Unity project rules and silent-bug prevention guidance.
+- `references/<profile>/UnityStyleGuide.md` - coding and naming conventions for the selected profile.
+- `references/<profile>/UnityTechStack.md` - project/stack/API baseline notes for the selected profile.
+
+Packaged layout in an installed skill:
+
+- `scripts/check_naming.py` - IDE1006 naming checker shipped with this package; run `python3 scripts/check_naming.py` (needs a .NET SDK; default self-test uses `EditorConfig/.editorconfig` + `scripts/NamingFixture/`; `--target <project> [--editorconfig <file>]` counts violations in a Unity project). Packaged `references/**/UnityStyleGuide.md` names `Tools~/check_naming.py` for repository checkouts - use the packaged `scripts/check_naming.py` path instead.
+- `EditorConfig/.editorconfig` - the shipped naming `.editorconfig`.
+- `scripts/NamingFixture/Good.cs` / `scripts/NamingFixture/Bad.cs` - checker fixtures.
+- `python3 scripts/detect-unity-version.py` - version-detection helper shipped with this package.
+- This package is installed with `uloop skills install`; live Unity checks referenced as `unity ...` require the Unity CLI.
 
 ## 4. Development workflow
 

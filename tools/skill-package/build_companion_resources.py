@@ -99,7 +99,7 @@ def build_resources_package(
                 target_path = staging_root / Path(target)
                 resolved_target = target_path.resolve()
                 resolved_root = staging_root.resolve()
-                if not str(resolved_target).startswith(str(resolved_root)):
+                if not resolved_target.is_relative_to(resolved_root):
                     raise ValueError(f"target escapes staging dir: {target}")
                 ensure_parent(target_path)
                 target_path.write_bytes(content)
