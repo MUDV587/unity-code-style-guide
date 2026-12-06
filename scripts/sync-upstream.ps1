@@ -54,7 +54,9 @@ function Invoke-GitAt {
 }
 
 function Get-RepoRoot {
-    $root = git rev-parse --show-toplevel
+    # Resolve the repo containing THIS script, not whatever cwd the caller is in,
+    # so invoking the script never accidentally targets a different repository.
+    $root = git -C $PSScriptRoot rev-parse --show-toplevel
     if ($LASTEXITCODE -ne 0 -or -not $root) {
         throw "Not inside a git repository."
     }
