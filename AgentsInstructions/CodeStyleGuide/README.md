@@ -119,9 +119,8 @@ else
 
 The guide is written to be followed while writing code: about 200 rule bullets interleaved with
 samples and lifecycle explanations. That makes it slow to apply as a checklist to an existing
-codebase. The [Checkable rules](UnityStyleGuide.md#checkable-rules) table near its top restates the
-countable rules as one row each, with a `git grep -P` pattern where one is reliable and an honest
-"candidate" or "read" marker where it is not. Two points matter when you use it for a review:
+codebase. Rule bullets can be checked individually; `git grep -P` finds reliable patterns, while
+other rules require reading. Two points matter when you use it for a review:
 
 - **The project's own standard wins.** A rule that only this kit holds is a conflict to record,
   not drift to fix.
