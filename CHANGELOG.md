@@ -1,5 +1,16 @@
 # Change log
 
+## 2026-12-08 — Skill package hardening; validation; canonical check_naming fixes
+
+- `unity-code-style-guide`, `unity-project-review`, `unity-project-setup`, companion resources: ship `LICENSE`; package `check_naming.py`, `EditorConfig/.editorconfig`, `NamingFixture`, `detect_lenses.py`; packaged `scripts/` vs `Tools~/` paths; Unity 2022.3 LTS; `python3`; `uloop` vs `unity`.
+- `unity-code-style-guide` `check_naming` verified in package after canonical fix: `Good=0` / `Bad=7` / exit 0.
+- `unity-project-review` `detect_lenses.py --self-test`: 7 tests.
+- Release workflow: pinned style source refs + GitHub Actions to commit SHAs; `python3`.
+- `sync-upstream.ps1`: worktree-safe; UTF-8; repo root; untracked-safe; `merge --abort`; re-runnable; in-progress checks; `Get-RepoRoot`.
+- `AuditInstructions/Tools`: `as_posix`; `os.path.normpath`; installation staging case; `validate_all` on `skill-package`.
+- Canonical `check_naming.py` `EXPECTED` len 7 + `wrongConstant` + `wrongLocalConstant`; `non_public_static_fields`. (Canonical `Unity2022`/`Unity6000` local commits; not pushed.)
+- Canonical Unity2022 async/checkable + audit-first; Unity2022/Unity6000/skill-package `validate_all` green (not pushed).
+
 ## 2026-11-17 — Fork: Unity 2022.3 LTS line
 
 - `UnityTechStack.md`: intended starter line is now **Unity 2022.3 LTS**. Async baseline: coroutines (no `Awaitable` on 2022.3); Enter Play Mode decision documented for 2022.3 (`SubsystemRegistration` resets — `[AutoStaticsCleanup]` does not exist before 6.6-era editors)
