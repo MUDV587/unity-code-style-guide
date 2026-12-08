@@ -107,8 +107,9 @@ class ReviewContractTests(unittest.TestCase):
             repository = Path(baseline["repository_root"])
             self.assertNotEqual(project, repository)
             self.assertTrue(project.is_relative_to(repository))
-            self.assertIn(str(project), fixture["prompt"])
-            self.assertIn(str(repository), fixture["prompt"])
+            # Replay prompts embed POSIX-style roots; compare like-for-like on Windows too.
+            self.assertIn(project.as_posix(), fixture["prompt"])
+            self.assertIn(repository.as_posix(), fixture["prompt"])
 
     def test_rendering_and_uncovered_systems_are_routed(self):
         router = (ROOT / "AuditInstructions/ProjectAuditGuides/ProjectReview.md").read_text()
