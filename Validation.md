@@ -2,7 +2,7 @@
 
 ## 2026-12-08 — skill-package + Unity2022 + Unity6000 hardening
 
-Verified locally on Windows PowerShell 5.1 + `.NET SDK 10.0.404` + `.NET11.0.100`, repo `skill-package`, `Unity2022`, `Unity6000` local commits (not pushed; no Unity Editor):
+Verified locally on Windows PowerShell 5.1 + `.NET SDK 10.0.404` + `.NET11.0.100`, repo `skill-package`, `Unity2022`, `Unity6000` commits (pushed origin; no Unity Editor):
 
 - `python3 AuditInstructions/Tools/validate_all.py`: **`skill-package`, `Unity2022`, `Unity6000` exit=0**.
 - `git -c core.whitespace=cr-at-eol diff --check`.
@@ -10,9 +10,10 @@ Verified locally on Windows PowerShell 5.1 + `.NET SDK 10.0.404` + `.NET11.0.100
 - `detect_lenses.py --self-test`: 7 tests. `check_installation.py`: PASS. `py_compile`.
 - `build_skill_package.py --all` + `build_companion_resources.py`: all 3 skills + resources; `LICENSE`; `check_naming`; `EditorConfig`; `NamingFixture`; `scripts/detect_lenses.py`. 55 pre-existing *unpackaged reference* warnings remain.
 - `sync-upstream.ps1`: syntax; `D15/D16/D17`; conflict abort; no temp/MERGE leftovers; UTF-8 path; repo root. **Not verified**: `-Push`, conflict-resolve-resume full cycle.
-- Release `skill-v0.1.0` on remote `MUDV587`: workflow success; 4 artifacts. That artifact predates latest local commits; **not re-released**. GitHub action pinning added for latest local changes; **not pushed**.
+- Release `skill-v0.1.0` on remote `MUDV587`: workflow success; 4 artifacts. That artifact predates latest commits; **not rewritten**. 
+- Release `skill-v0.1.1`: prepared; `P1` pushed `skill-package`,`Unity2022`,`Unity6000`; `P2-from-origin` verified; tag + workflow/artifact verification in progress for this entry. **No Unity Editor.**
 
-Not verified: real Unity 2022.3 / Unity 6; `unity` CLI; `.meta`; `uloop` in real Unity; `unity projects verify/recompile`; EditMode/PlayMode; canonical A reconciliation; `.NET11` `check_naming`; release `skill-vX` for latest local commits; `CHANGELOG` canonical Unity branches.
+Not verified: real Unity 2022.3 / Unity 6; `unity` CLI; `.meta`; `uloop` in real Unity; `unity projects verify/recompile`; EditMode/PlayMode; canonical A reconciliation; `.NET11` `check_naming`.
 
 > **Fork note (Unity2022 branch).** This branch retargets the kit for **Unity 2022.3 LTS** (see
 > [UnityTechStack.md](AgentsInstructions/UnityTechStack/UnityTechStack.md)). The evidence below is the

@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-08 — Release `skill-v0.1.1`
+
+- `skill-package`, `Unity2022`, `Unity6000` changes pushed; `skill-package` tag `skill-v0.1.1` release for the packaged hardening + validation changes. 
+- `skill-v0.1.0` remains earlier release; not rewritten.
+
 ## 2026-12-08 — Skill package hardening; validation; canonical check_naming fixes
 
 - `unity-code-style-guide`, `unity-project-review`, `unity-project-setup`, companion resources: ship `LICENSE`; package `check_naming.py`, `EditorConfig/.editorconfig`, `NamingFixture`, `detect_lenses.py`; packaged `scripts/` vs `Tools~/` paths; Unity 2022.3 LTS; `python3`; `uloop` vs `unity`.
@@ -8,8 +13,8 @@
 - Release workflow: pinned style source refs + GitHub Actions to commit SHAs; `python3`.
 - `sync-upstream.ps1`: worktree-safe; UTF-8; repo root; untracked-safe; `merge --abort`; re-runnable; in-progress checks; `Get-RepoRoot`.
 - `AuditInstructions/Tools`: `as_posix`; `os.path.normpath`; installation staging case; `validate_all` on `skill-package`.
-- Canonical `check_naming.py` `EXPECTED` len 7 + `wrongConstant` + `wrongLocalConstant`; `non_public_static_fields`. (Canonical `Unity2022`/`Unity6000` local commits; not pushed.)
-- Canonical Unity2022 async/checkable + audit-first; Unity2022/Unity6000/skill-package `validate_all` green (not pushed).
+- Canonical `check_naming.py` `EXPECTED` len 7 + `wrongConstant` + `wrongLocalConstant`; `non_public_static_fields`. (Canonical `Unity2022`/`Unity6000` commits pushed.)
+- Canonical Unity2022 async/checkable + audit-first; Unity2022/Unity6000/skill-package `validate_all` green; pushed.
 
 ## 2026-11-17 — Fork: Unity 2022.3 LTS line
 
