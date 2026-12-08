@@ -23,7 +23,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]  # CodeStyleGuide folder, for EditorConfig/.editorconfig
 FIXTURES = Path(__file__).resolve().parent / "NamingFixture"
 KIT_EDITORCONFIG = ROOT / "EditorConfig/.editorconfig"
-EXPECTED = {"WrongInterface", "wrongLookup", "WrongInstance", "WrongStatic", "WrongConstant", "wrongProperty"}
+EXPECTED = {"WrongInterface", "wrongLookup", "WrongInstance", "WrongStatic", "wrongConstant", "wrongProperty", "wrongLocalConstant"}
 # Folder names (any path segment, case-insensitive) treated as vendor, sample, or generated code.
 DEFAULT_EXCLUDES = ["ThirdParty", "ThirdPartyAssets", "3rdParty", "3rdPartyAssets", "Vendor", "Plugins",
                     "Samples", "Sample", "TextMesh Pro", "AssetStoreTools", "_Recovery", "AI Toolkit"]
@@ -80,7 +80,7 @@ def self_test():
                 # The --target classifier must name the rule behind each message.
                 rules = naming_rules(KIT_EDITORCONFIG)
                 names = {classify(change["FormatDescription"], "", rules) for change in diagnostics}
-                if "static_fields_should_have_s_prefix" not in names:
+                if "non_public_static_fields" not in names:
                     raise SystemExit("Rule classifier failed: " + str(names))
             print(f"{fixture}: {len(diagnostics)} IDE1006 diagnostics (expected)")
     print("Naming intersections verified with " + subprocess.check_output(["dotnet", "--version"], text=True).strip())
