@@ -2,7 +2,7 @@
 
 ## 2026-12-08 — Release `skill-v0.1.1`
 
-- `skill-package`, `Unity2022`, `Unity6000` changes pushed; `skill-package` tag `skill-v0.1.1` release for the packaged hardening + validation changes.
+- `skill-package`, `Unity2022`, `Unity6000` changes pushed; `skill-package` tag `skill-v0.1.1` release for the packaged hardening + validation changes; workflow success; 4 artifacts.
 - `skill-v0.1.0` remains earlier release; not rewritten.
 
 ## 2026-12-08 — Skill package hardening; validation; canonical check_naming fixes
