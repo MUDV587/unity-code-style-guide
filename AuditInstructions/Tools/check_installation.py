@@ -7,6 +7,7 @@ CLAUDE.md links and anchors, the root .editorconfig, and the reference snapshot.
 import argparse
 import fnmatch
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -50,7 +51,10 @@ def validate_links(project, pages=None, snapshot=None, excluded=()):
     for page in pages if pages is not None else project.rglob('*.md'):
         for target in local_links(page.read_text()):
             filename, _, anchor = unquote(target).partition('#')
-            destination = (page.parent / filename).resolve() if filename else page
+            # Normalize separators/.. lexically WITHOUT case-folding existing entries,
+            # so the case-mismatch check below can still catch Readme.md vs README.md
+            # on case-insensitive filesystems.
+            destination = Path(os.path.normpath(page.parent / filename)) if filename else page
             if not destination.is_relative_to(project):
                 errors.append(f'{page.relative_to(project)}: escapes staged project: {target}')
                 continue
