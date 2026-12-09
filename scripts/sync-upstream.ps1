@@ -39,17 +39,33 @@ $OutputEncoding = [System.Text.Encoding]::UTF8
 
 function Invoke-Git {
     param([Parameter(ValueFromRemainingArguments = $true)][string[]]$GitArgs)
-    git @GitArgs
-    if ($LASTEXITCODE -ne 0) {
-        throw "git $($GitArgs -join ' ') failed with exit code $LASTEXITCODE"
+    # Windows PowerShell 5.1 promotes native stderr before $LASTEXITCODE checks
+    # when EAP=Stop. Git writes progress + conflicts to stderr; trust exit code.
+    $previousErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Continue"
+        git @GitArgs
+        if ($LASTEXITCODE -ne 0) {
+            throw "git $($GitArgs -join ' ') failed with exit code $LASTEXITCODE"
+        }
+    }
+    finally {
+        $ErrorActionPreference = $previousErrorActionPreference
     }
 }
 
 function Invoke-GitAt {
     param([string]$Path, [Parameter(ValueFromRemainingArguments = $true)][string[]]$GitArgs)
-    git -C $Path @GitArgs
-    if ($LASTEXITCODE -ne 0) {
-        throw "git -C `"$Path`" $($GitArgs -join ' ') failed with exit code $LASTEXITCODE"
+    $previousErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Continue"
+        git -C $Path @GitArgs
+        if ($LASTEXITCODE -ne 0) {
+            throw "git -C `"$Path`" $($GitArgs -join ' ') failed with exit code $LASTEXITCODE"
+        }
+    }
+    finally {
+        $ErrorActionPreference = $previousErrorActionPreference
     }
 }
 
@@ -65,9 +81,9 @@ function Get-RepoRoot {
 
 # Returns the path of the worktree that has $Branch checked out, or $null.
 function Get-WorktreeForBranch {
-    param([string]$Branch)
+    param([string]$Branch, [string]$RepoRoot)
     $wanted = "refs/heads/$Branch"
-    $lines = git worktree list --porcelain
+    $lines = git -C $RepoRoot worktree list --porcelain
     if ($LASTEXITCODE -ne 0) { return $null }
     $path = $null
     foreach ($line in @($lines)) {
@@ -112,7 +128,7 @@ function Merge-IntoBranch {
         [switch]$FastForwardOnly,
         [string]$RepoRoot
     )
-    $owningWorktree = Get-WorktreeForBranch -Branch $Branch
+    $owningWorktree = Get-WorktreeForBranch -Branch $Branch -RepoRoot $RepoRoot
     $mergeArgs = @("merge")
     if ($FastForwardOnly) { $mergeArgs += "--ff-only" } else { $mergeArgs += "--no-edit" }
     $mergeArgs += $MergeSource
