@@ -9,7 +9,7 @@ Verified locally on Windows PowerShell 5.1 + `.NET SDK 10.0.404` + `.NET11.0.100
 - `check_naming.py` canonical + packaged: `Good=0`, `Bad=7`, `Bad` lines `1,2,5,6,7,8,12`, exit **0**. Environment: `.NET10 SDK`; `global.json` `sdk.version=10.0.404`; `DOTNET_CLI_UI_LANGUAGE=en`; `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`. **Not verified**: `.NET11`, OS-locale output without invariant, real Unity.
 - `detect_lenses.py --self-test`: 7 tests. `check_installation.py`: PASS. `py_compile`.
 - `build_skill_package.py --all` + `build_companion_resources.py`: all 3 skills + resources; `LICENSE`; `check_naming`; `EditorConfig`; `NamingFixture`; `scripts/detect_lenses.py`. 55 pre-existing *unpackaged reference* warnings remain.
-- `sync-upstream.ps1`: syntax; `D15/D16/D17`; conflict abort; no temp/MERGE leftovers; UTF-8 path; repo root. **Not verified**: `-Push`, conflict-resolve-resume full cycle.
+- `sync-upstream.ps1`: syntax; `D15/D16/D17`; conflict abort; no temp/MERGE leftovers; UTF-8 path; repo root; `Get-WorktreeForBranch` `-RepoRoot`; Windows PowerShell 5.1 `$ErrorActionPreference` + `$LASTEXITCODE`; conflict-resume; conflict reproduction; `-Push`; re-runnable.
 - Release `skill-v0.1.0` on remote `MUDV587`: workflow success; 4 artifacts. That artifact predates latest commits; **not rewritten**.
 - Release `skill-v0.1.1`: `P1` pushed `skill-package`,`Unity2022`,`Unity6000`; `P2-from-origin` verified; tag `skill-v0.1.1`; `Release Skill Package` run `48004174998` **success**; 4 artifacts + workflow artifact. GitHub Actions annotation: Node.js 20 deprecated forced Node.js 24 (non-fatal); pinned action SHAs. **No Unity Editor.**
 
