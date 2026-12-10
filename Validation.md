@@ -1,5 +1,11 @@
 # Compatibility and validation
 
+## 2026-12-10 - Release skill-v0.1.3 (Unity 2022 bridge docs)
+
+- Unity2022 commits `f25c9d4` (bridge note in `UnityTechStack.md` + `ProjectReview.md`) and `006546c` (`IntroductionToTesting.md` row, `CHANGELOG`, `Validation`); `Unity2022` `validate_all` exit 0.
+- Rebuilt all skills + companion from local `Unity2022`/`Unity6000`; bridge note present in the `unity-2022` content of `unity-code-style-guide`, `unity-project-setup`, `unity-project-review`; packaged `check_naming` exit 0; `detect_lenses --self-test` OK; `skill-package` `validate_all` exit 0.
+- Tag `skill-v0.1.3` + Release workflow verification pending at record time (network push retry).
+
 ## 2026-12-10 - Unity 2022.3.62f3 verification
 
 Verified in `C:\Users\MUD\Workspace\2022.3.62f3` (Unity `2022.3.62f3`, `uloop`):

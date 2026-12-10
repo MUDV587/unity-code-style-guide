@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-10 - Release `skill-v0.1.3`
+
+- Ships the Unity 2022 bridge documentation (`uloop` for live Editor operations, `unity` for offline commands) and the `IntroductionToTesting.md` `uloop run-tests` row. `skill-v0.1.2` remains earlier and is not rewritten.
+
 ## 2026-12-10 - Release `skill-v0.1.2`
 
 - `skill-v0.1.2` ships the `NamingFixture~` packaging fix so installed skills no longer break Unity compilation (`CS0101`). `skill-v0.1.1` remains earlier and is not rewritten.
