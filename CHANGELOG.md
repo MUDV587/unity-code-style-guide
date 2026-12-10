@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-10 - Release `skill-v0.1.2`
+
+- `skill-v0.1.2` ships the `NamingFixture~` packaging fix so installed skills no longer break Unity compilation (`CS0101`). `skill-v0.1.1` remains earlier and is not rewritten.
+
 ## 2026-12-10 - Unity 6000 packaging: naming fixtures Unity-ignored
 
 - `unity-code-style-guide`: `NamingFixture` ships as `scripts/NamingFixture~/` and packaged `check_naming.py` uses `NamingFixture~`, so Unity does not compile the intentionally invalid fixtures (`CS0101` fixed). Found testing `skill-v0.1.1` in Unity `6000.7.0f1`.
