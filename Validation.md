@@ -1,5 +1,18 @@
 # Compatibility and validation
 
+## 2026-12-10 - Unity 6000.7.0f1 packaging fix
+
+Verified in user project `C:\Users\MUD\Workspace\6000.7.0f1` (Unity `6000.7.0f1`, `uloop` 3.38.5, `unity` CLI):
+
+- `unity-code-style-guide` `skill-v0.1.1` extracted, `uloop skills install --claude`, `uloop skills list`.
+- **Bug found:** packaged `scripts/NamingFixture/{Good,Bad}.cs` sat under `Assets/`, so Unity compiled both fixtures and reported `CS0101` (duplicate `Lookup`). Canonical `Tools~/NamingFixture` is Unity-ignored because of `~`.
+- **Fix:** package fixtures as `scripts/NamingFixture~/` and rewrite packaged `check_naming.py` `FIXTURES` to `NamingFixture~` in `build_skill_package.py`; `SKILL.md` documents it.
+- After clean re-insert: `uloop compile` no-force `Success` (0 errors, 0 warnings); `uloop get-logs Error` 0.
+- Packaged `check_naming.py` self-test: `Good=0`, `Bad=7`, exit 0.
+- `scripts/detect-unity-version.py --project ...`: `UNITY_PROFILE=unity-6000`.
+- `unity projects verify`: ok, 0 errors / 0 warnings, 61 files.
+- Not verified: full Unity6000 `validate_all` flow in this project beyond compile, EditMode/PlayMode tests.
+
 ## 2026-12-08 — skill-package + Unity2022 + Unity6000 hardening
 
 Verified locally on Windows PowerShell 5.1 + `.NET SDK 10.0.404` + `.NET11.0.100`, repo `skill-package`, `Unity2022`, `Unity6000` commits (pushed origin; no Unity Editor):
