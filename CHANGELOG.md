@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-10 — Unity 2022 bridge documentation
+
+- `UnityTechStack.md` and `ProjectReview.md`: documented the Unity 2022 tool split. `com.unity.pipeline` is Unity 6+ only, so on 2022 use `uloop` for live Editor operations (`status`, `compile`, `run-tests`, `get-logs`, `control-play-mode`, `execute-dynamic-code`) and `unity` for offline commands (`projects verify/info/size`, `docs`, `vcs`). `uloop run-tests` must pass `--unsaved-changes fail`, and Play Mode is not stopped without confirmation.
+- `IntroductionToTesting.md`: added the `uloop run-tests` entry point row for an already-connected Editor.
+
 ## 2026-11-17 — Fork: .NET Runtime naming standard
 
 - Restyled to the .NET Runtime team coding style: `_`camelCase private/internal instance fields, `s_`camelCase private/internal static fields (including static readonly), PascalCase constants at any accessibility (const implies static), PascalCase public/protected fields, `I`PascalCase interfaces, PascalCase local constants; Allman braces retained

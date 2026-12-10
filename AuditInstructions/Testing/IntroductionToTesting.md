@@ -123,6 +123,7 @@ There are three distinct entry points:
 |---|---|---|
 | `unity test ...` | Starts an Editor in batch mode and runs UTF | Unity CLI, installed/licensed Editor, and the project's Test Framework |
 | `unity command ...` | Requests commands from a connected Editor | Unity CLI and a compatible Pipeline package exposing those commands |
+| `uloop run-tests ...` | Runs UTF in an already-connected Editor | `uloop` CLI and the Unity CLI Loop package in the project; use `--unsaved-changes fail` to preserve unsaved work |
 | Editor executable with `-runTests` | Invokes UTF directly | Editor and Test Framework; the CLI wrapper is optional |
 
 The CLI verified for these examples was **1.0.0-beta.13**. Check installed help before adopting commands on another machine; the [official CLI reference](https://docs.unity.com/en-us/unity-cli/unity-cli-reference) identifies local help as authoritative for supported commands.

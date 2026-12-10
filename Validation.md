@@ -13,6 +13,17 @@ The intended profile is [Unity 2022.3 LTS](AgentsInstructions/UnityTechStack/Uni
 that choice from the exact prerelease Editor tested. It is not a guarantee for every 2022.3 patch,
 package upgrade, target platform, or copied project. Date: 2026-10-12 (upstream record).
 
+## Unity 2022 bridge documentation — 2026-12-10
+
+Verified in `C:\Users\MUD\Workspace\2022.3.62f3` (Unity `2022.3.62f3`, `uloop`, `unity` CLI):
+
+- `unity projects verify` works on 2022 (`ok`, 0 errors / 0 warnings).
+- `unity recompile` on 2022 returns `EDITOR_NOT_RUNNING` because `com.unity.pipeline` is Unity 6+ only.
+- `uloop compile`, `uloop run-tests`, `uloop get-logs`, `uloop control-play-mode`, `uloop execute-dynamic-code` work on 2022.
+- `uloop run-tests` defaults to saving unsaved changes; pass `--unsaved-changes fail` to preserve them.
+- Docs updated: `UnityTechStack.md`, `ProjectReview.md`, `IntroductionToTesting.md`.
+- Not verified: every `unity` command's 2022 behavior (for example `unity status` and `unity editors running`).
+
 ## Player compile check, analyzers and ratchet starter set — 2026-11-23
 
 All runs on Unity 6000.7.0b9, Test Framework 1.5.1, macOS, in a throwaway project with Core, Gameplay, Presentation, Adapters and a fake vendor assembly.
