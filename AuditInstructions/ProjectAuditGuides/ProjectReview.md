@@ -43,6 +43,12 @@ Editor's documentation before reporting them.
 Structured CLI output is cheaper and more reliable than reconstructing the same facts from text
 searches. For each check, use the highest rung available, and when you drop a rung, record which one and why:
 
+> **Unity 2022 bridge note.** `com.unity.pipeline` is Unity 6+ only. On Unity 2022, use `uloop` for
+> live Editor operations (`uloop status`, `uloop compile`, `uloop run-tests`, `uloop get-logs`,
+> `uloop control-play-mode`, `uloop execute-dynamic-code`) and `unity` for offline commands
+> (`unity projects verify/info/size`, `unity docs`, `unity vcs`). Always pass
+> `--unsaved-changes fail` to `uloop run-tests`; do not stop Play Mode without confirmation.
+
 1. **Discover.** `unity commands` lists the CLI's commands as a machine-readable manifest. With an
    Editor connected, `unity command` lists the Editor-registered commands (from the
    `com.unity.pipeline` package). Discover rather than recall names. Prefer `--format json` or

@@ -7,6 +7,12 @@
 This is the single configuration record to adapt in the target project. Actual project files are
 evidence; this document records the intended choices and reasons, not a second package lockfile.
 
+> **Unity 2022 bridge note.** `com.unity.pipeline` is Unity 6+ only. On Unity 2022, use `uloop` for
+> live Editor operations (`uloop status`, `uloop compile`, `uloop run-tests`, `uloop get-logs`,
+> `uloop control-play-mode`, `uloop execute-dynamic-code`) and `unity` for offline commands
+> (`unity projects verify/info/size`, `unity docs`, `unity vcs`). Always pass
+> `--unsaved-changes fail` to `uloop run-tests`; do not stop Play Mode without confirmation.
+
 ## Versions
 
 - Intended starter line: **Unity 2022.3 LTS** (2022.3.x). An intended line is not a tested release claim.
