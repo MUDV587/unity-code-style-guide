@@ -1,5 +1,17 @@
 # Compatibility and validation
 
+## 2026-12-10 - Unity 2022.3.62f3 verification
+
+Verified in `C:\Users\MUD\Workspace\2022.3.62f3` (Unity `2022.3.62f3`, `uloop`):
+
+- `skill-v0.1.2` `unity-code-style-guide` extracted over the old install and `uloop skills install --claude`. Old `Assets/Editor/UnityCodeStyleGuide` and `.claude/skills/unity-code-style-guide` backed up outside the project first. Packaged `FIXTURES` uses `NamingFixture~`; `LICENSE`, `check_naming.py`, `EditorConfig/.editorconfig`, fixtures present.
+- `uloop compile`: `Success`, 0 errors / 0 warnings. No `CS0101`.
+- Unsaved scene: none remained dirty at execution time (the earlier unsaved `SceneCamera2DExample` was no longer reported after Unity reload); nothing was discarded by the agent.
+- EditMode: `71/71` passed.
+- PlayMode: no test assembly existed; added a smoke asmdef + test, then `1/1` passed.
+- `unity projects verify`: ok, 0 errors / 0 warnings.
+- Not verified: all PlayMode project tests (only smoke), Unity2022 `com.unity.pipeline` (`unity recompile` needs Unity 6+).
+
 ## 2026-12-10 - Unity 6000.7.0f1 packaging fix
 
 Verified in user project `C:\Users\MUD\Workspace\6000.7.0f1` (Unity `6000.7.0f1`, `uloop` 3.38.5, `unity` CLI):
