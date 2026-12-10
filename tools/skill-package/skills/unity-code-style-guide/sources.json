@@ -20,11 +20,11 @@
       },
       {
         "source": "AgentsInstructions/CodeStyleGuide/Tools~/NamingFixture/Good.cs",
-        "target": "scripts/NamingFixture/Good.cs"
+        "target": "scripts/NamingFixture~/Good.cs"
       },
       {
         "source": "AgentsInstructions/CodeStyleGuide/Tools~/NamingFixture/Bad.cs",
-        "target": "scripts/NamingFixture/Bad.cs"
+        "target": "scripts/NamingFixture~/Bad.cs"
       }
     ]
   },

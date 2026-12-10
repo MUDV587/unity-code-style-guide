@@ -58,9 +58,9 @@ Current reference files:
 
 Packaged layout in an installed skill:
 
-- `scripts/check_naming.py` - IDE1006 naming checker shipped with this package; run `python3 scripts/check_naming.py` (needs a .NET SDK; default self-test uses `EditorConfig/.editorconfig` + `scripts/NamingFixture/`; `--target <project> [--editorconfig <file>]` counts violations in a Unity project). Packaged `references/**/UnityStyleGuide.md` names `Tools~/check_naming.py` for repository checkouts - use the packaged `scripts/check_naming.py` path instead.
+- `scripts/check_naming.py` - IDE1006 naming checker shipped with this package; run `python3 scripts/check_naming.py` (needs a .NET SDK; default self-test uses `EditorConfig/.editorconfig` + `scripts/NamingFixture~/`; `--target <project> [--editorconfig <file>]` counts violations in a Unity project). Packaged `references/**/UnityStyleGuide.md` names `Tools~/check_naming.py` for repository checkouts - use the packaged `scripts/check_naming.py` path instead.
 - `EditorConfig/.editorconfig` - the shipped naming `.editorconfig`.
-- `scripts/NamingFixture/Good.cs` / `scripts/NamingFixture/Bad.cs` - checker fixtures.
+- `scripts/NamingFixture~/Good.cs` / `scripts/NamingFixture~/Bad.cs` - checker fixtures (Unity-ignored `~`; tested in a throwaway project, not compiled in the installed project).
 - `python3 scripts/detect-unity-version.py` - version-detection helper shipped with this package.
 - This package is installed with `uloop skills install`; live Unity checks referenced as `unity ...` require the Unity CLI.
 

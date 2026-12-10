@@ -336,6 +336,14 @@ def build_skill_package(
                 source = source.strip().replace("\\", "/")
                 target = target.strip().replace("\\", "/")
                 content = git_show_file(repo_root, ref, source)
+                if target == "scripts/check_naming.py":
+                    # Packaged checks ship inside Unity Assets; keep intentionally
+                    # invalid/broken fixtures in a Unity-ignored `~` folder.
+                    old = b'FIXTURES = Path(__file__).resolve().parent / "NamingFixture"'
+                    new = b'FIXTURES = Path(__file__).resolve().parent / "NamingFixture~"'
+                    if old not in content:
+                        raise ValueError("check_naming.py fixture declaration changed; update packaging rewrite")
+                    content = content.replace(old, new, 1)
                 target_path = skill_dir / Path(target)
                 resolved_target = target_path.resolve()
                 resolved_skill_dir = skill_dir.resolve()
